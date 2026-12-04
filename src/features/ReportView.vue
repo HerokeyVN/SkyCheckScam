@@ -5,7 +5,7 @@ import { emptyDraft, validateStep, buildDescription, buildDetailsBlock, composeC
 import { classifyFbInput } from '../domain/facebook'
 import { searchProfiles } from '../domain/search'
 import { loadDataset, type Dataset } from '../infrastructure/repository'
-import { buildPrefillUrl } from '../infrastructure/reportSubmission'
+import { buildPrefillUrl, submitReport, type SubmissionState } from '../infrastructure/reportSubmission'
 import { runOcr, extractCandidates } from '../infrastructure/ocr'
 import UidAssistancePanel from '../components/UidAssistancePanel.vue'
 import ProfileCard from '../components/ProfileCard.vue'
@@ -16,7 +16,7 @@ const { t } = useI18n()
 const draft = reactive(emptyDraft())
 const step = ref(1)
 const errorCodes = ref<string[]>([])
-const opened = ref(false)
+const submitState = ref<SubmissionState>('idle')
 const data = ref<Dataset | null>(null)
 onMounted(async () => { try { data.value = await loadDataset() } catch { /* duplicate check is optional */ } })
 
@@ -59,13 +59,40 @@ function onOcrFile(e: Event) {
   h.promise.then(text => { ocrText.value = text }).catch(() => { ocrText.value = '' }).finally(() => { ocrBusy.value = false })
 }
 function insertOcr(line: string) { draft.description = (draft.description ? draft.description + '\n' : '') + line }
-function openForm() {
+const TX_LABEL: Record<string, string> = { 'Sky account trading': 'report2.txAccount', 'Hearts': 'report2.txHearts', 'IAP': 'report2.txIap', 'Season Pass': 'report2.txPass', 'Middleman transaction': 'report2.txMidman', 'Other': 'report2.txOther' }
+function yn(v: string): string { return v === 'yes' ? t('report2.yes') : v === 'no' ? t('report2.no') : v === 'partial' ? t('report2.deliveredPartial') : t('report2.unknown') }
+const reviewLines = computed(() => {
+  const lines: { label: string; value: string }[] = []
+  const add = (label: string, value: string) => { if (value && value.trim()) lines.push({ label: t(label), value: value.trim() }) }
+  const addYn = (label: string, v: string) => lines.push({ label: t(label), value: yn(v) })
+  if (draft.category === 'scam') {
+    if (draft.transactionType) add('report2.rvTxType', TX_LABEL[draft.transactionType] ? t(TX_LABEL[draft.transactionType]) : draft.transactionType)
+    add('report2.rvAgreed', draft.agreed); add('report2.rvAmount', draft.amount)
+    addYn('report2.rvTransferred', draft.transferred); addYn('report2.rvDelivered', draft.delivered)
+  } else if (draft.category === 'unauthorized_linking') {
+    add('report2.rvOriginalProvider', draft.originalProvider); add('report2.rvLinkedProvider', draft.linkedProvider); add('report2.rvAccessHow', draft.accessHow)
+    addYn('report2.rvLinkAuthorized', draft.linkAuthorized); addYn('report2.rvLinkRemains', draft.linkRemains); addYn('report2.rvCanLogin', draft.canLogin); addYn('report2.rvSupport', draft.supportContacted)
+  } else if (draft.category === 'account_takeover') {
+    add('report2.rvAffectedLogin', draft.accessHow); addYn('report2.rvCanLogin', draft.canLogin)
+    add('report2.rvChanges', draft.changesObserved); add('report2.rvRecovery', draft.recoveryAttempts); addYn('report2.rvSupport', draft.supportContacted)
+  }
+  if (draft.incidentDate) add('report2.incidentDate', draft.incidentDate)
+  return lines
+})
+async function doSubmit() {
+  if (submitState.value === 'submitting') return
   const errs = validateStep(draft, 5)
   errorCodes.value = errs
-  if (errs.length) return
-  window.open(buildPrefillUrl(draft), '_blank', 'noopener')
-  opened.value = true
+  if (errs.length) {
+    if (errs.includes('identity') || errs.includes('uidFormat')) step.value = 2
+    else if (errs.includes('description') || errs.includes('subtype')) step.value = 3
+    else if (errs.includes('evidence')) step.value = 4
+    return
+  }
+  submitState.value = 'submitting'
+  submitState.value = await submitReport(draft)
 }
+function newReport() { Object.assign(draft, emptyDraft()); submitState.value = 'idle'; errorCodes.value = []; step.value = 1 }
 const evidenceList = computed(() => cleanEvidenceUrls(draft))
 </script>
 <template>
@@ -197,15 +224,22 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
       <p class="pre">{{ composeContactInfo(draft) || t('report2.none') }}</p>
       <h3>{{ t('report2.reviewDetails') }} <button type="button" class="btn mini" @click="jumpTo(3)">{{ t('report2.edit') }}</button></h3>
       <p class="pre">{{ buildDescription(draft) || t('report2.none') }}</p>
-      <p class="pre muted" v-if="buildDetailsBlock(draft)">{{ buildDetailsBlock(draft) }}</p>
+      <ul class="review-lines" v-if="reviewLines.length">
+        <li v-for="(l, i) in reviewLines" :key="i"><span class="muted">{{ l.label }}:</span> {{ l.value }}</li>
+      </ul>
       <h3>{{ t('report2.reviewEvidence') }} <button type="button" class="btn mini" @click="jumpTo(4)">{{ t('report2.edit') }}</button></h3>
       <p class="pre">{{ evidenceList.length ? evidenceList.join('\n') : t('report2.none') }}</p>
       <h3>{{ t('report2.reviewContact') }}</h3>
       <p>{{ draft.reporterContact || t('report2.none') }}</p>
       <label class="confirm"><input type="checkbox" v-model="draft.confirmAccurate" /> {{ t('report2.confirmLabel') }}</label>
-      <p class="muted">{{ t('report2.handoffNote') }}</p>
-      <p><button type="button" class="btn primary" @click="openForm"><Icon name="external" :size="16" /> {{ t('report2.openForm') }}</button></p>
-      <p v-if="opened" class="ok" role="status">{{ t('report2.openedNote') }}</p>
+      <p><button type="button" class="btn primary" :disabled="submitState === 'submitting'" @click="doSubmit">{{ submitState === 'submitting' ? t('report2.sending') : t('report.submit') }}</button></p>
+      <p v-if="submitState === 'unverified'" class="warn" role="status">{{ t('report2.unverifiedMsg') }}</p>
+      <p v-if="submitState === 'failed'" class="err" role="alert">{{ t('report2.failedMsg') }}</p>
+      <p v-if="submitState === 'unverified' || submitState === 'failed'"><button type="button" class="btn" @click="newReport">{{ t('report2.newReport') }}</button></p>
+      <details class="fallback">
+        <summary>{{ t('report2.fallbackTitle') }}</summary>
+        <p class="muted small"><a :href="buildPrefillUrl(draft)" target="_blank" rel="noopener noreferrer">{{ t('report2.fallbackLink') }}</a></p>
+      </details>
     </section>
 
     <p v-if="errorCodes.length" class="err" role="alert">
@@ -238,6 +272,8 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
 .dup-box{border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem}
 .ocr-box{border-top:1px solid var(--border);padding-top:.8rem;display:grid;gap:.5rem}
 .ocr-line{word-break:break-all;font-size:.82rem}
+.review-lines{list-style:none;padding:0;margin:.2rem 0;display:grid;gap:.25rem}
+.fallback summary{cursor:pointer;color:var(--muted)}
 @media (max-width:640px){.cat-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.progress-fill{transition:none}}
 </style>

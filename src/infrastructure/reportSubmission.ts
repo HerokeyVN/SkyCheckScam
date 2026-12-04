@@ -49,3 +49,56 @@ export function buildPrefillUrl(d: ReportDraft): string {
   put(REPORT_ENTRIES.reporterContact, d.reporterContact)
   return FORM_VIEW_URL + '?' + params.toString()
 }
+
+// ---- Direct submission -------------------------------------------------
+// The wizard submits through a hidden-iframe form POST to the official
+// formResponse endpoint (the mechanism the original site used). Google
+// returns its confirmation page into the hidden iframe; the load event
+// proves the request completed, never that Google accepted the response,
+// so the honest terminal state is 'unverified', never 'confirmed'.
+export type SubmissionState = 'idle' | 'validating' | 'submitting' | 'confirmed' | 'unverified' | 'failed'
+export const FORM_RESPONSE_URL = 'https://docs.google.com/forms/u/0/d/e/1FAIpQLSe_msUldJy3GKEih3JnUfBU5rThfpjM1pnM9ZYR5-Isn923tQ/formResponse'
+
+export function buildFieldMap(d: ReportDraft): Record<string, string> {
+  const fields: Record<string, string> = {}
+  const put = (entry: string, value: string) => { const v = value.trim(); if (v) fields[entry] = v }
+  put(REPORT_ENTRIES.category, CATEGORY_LABEL_VI[d.category])
+  put(REPORT_ENTRIES.fbUrl, d.fbUrl)
+  put(REPORT_ENTRIES.fbUid, d.fbUid)
+  put(REPORT_ENTRIES.fbName, d.fbName)
+  put(REPORT_ENTRIES.otherId, d.otherId)
+  put(REPORT_ENTRIES.incidentDate, d.incidentDate)
+  put(REPORT_ENTRIES.details, buildDetailsBlock(d))
+  put(REPORT_ENTRIES.contactInfo, composeContactInfo(d))
+  put(REPORT_ENTRIES.scamType, legacyScamType(d))
+  put(REPORT_ENTRIES.description, buildDescription(d))
+  put(REPORT_ENTRIES.warningLinks, d.warningLinks)
+  put(REPORT_ENTRIES.evidenceUrl, cleanEvidenceUrls(d).join('\n'))
+  put(REPORT_ENTRIES.reporterContact, d.reporterContact)
+  return fields
+}
+
+export type Transport = (fields: Record<string, string>) => Promise<void>
+export const iframeTransport: Transport = (fields) => new Promise((resolve) => {
+  const iframe = document.createElement('iframe')
+  iframe.name = 'scs-report-iframe'; iframe.style.display = 'none'
+  let settled = false
+  const done = () => { if (settled) return; settled = true; setTimeout(() => { form.remove(); iframe.remove() }, 500); resolve() }
+  iframe.addEventListener('load', done)
+  document.body.appendChild(iframe)
+  const form = document.createElement('form')
+  form.method = 'POST'; form.action = FORM_RESPONSE_URL; form.target = 'scs-report-iframe'
+  form.acceptCharset = 'UTF-8'
+  for (const [name, value] of Object.entries(fields)) {
+    const input = document.createElement('input')
+    input.type = 'hidden'; input.name = name; input.value = value
+    form.appendChild(input)
+  }
+  document.body.appendChild(form)
+  form.submit()
+  setTimeout(done, 6000)
+})
+
+export async function submitReport(d: ReportDraft, transport: Transport = iframeTransport): Promise<'unverified' | 'failed'> {
+  try { await transport(buildFieldMap(d)); return 'unverified' } catch { return 'failed' }
+}

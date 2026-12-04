@@ -128,6 +128,9 @@ export function validateStep(d: ReportDraft, step: number): string[] {
     if (!buildDescription(d)) errs.push('description')
     if (d.category === 'scam' && !d.scamSubtype) errs.push('subtype')
   }
+  if (step === 4 || step === 5) {
+    for (const u of cleanEvidenceUrls(d)) { try { const url = new URL(u); if (url.protocol !== 'http:' && url.protocol !== 'https:') errs.push('evidence') } catch { errs.push('evidence') } }
+  }
   if (step === 5) {
     if (!composeContactInfo(d)) errs.push('identity')
     if (!buildDescription(d)) errs.push('description')

@@ -97,7 +97,7 @@ function onPanelUid(uid: string) { if (data.value) fbResult.value = performUidLo
     </p>
     <p class="note muted">{{ t('home.disclaimer') }}</p>
   </section>
-  <section v-if="data" class="section surface card trusted">
+  <section v-if="data" class="section trusted">
     <h2>{{ t('nav.trusted') }}</h2>
     <div class="tlist-home">
       <TrustedEntry v-for="l in data.legit.slice(0, 8)" :key="l.id" :entry="toTrustedEntry(l)" compact />
@@ -171,7 +171,7 @@ html[data-theme="light"] .search-go:hover .search-go-disc{background:rgba(101,12
 .view-all:hover{text-decoration:underline}
 .state{margin-top:var(--sp-5)}
 .note{font-size:var(--fs-caption);line-height:var(--lh-caption);margin-top:var(--sp-4);max-width:75ch}
-.trusted{padding:var(--sp-5)}
+
 .sub-title{display:flex;align-items:center;gap:.4rem;font-size:.98rem;margin:.2rem 0 .5rem}
 .trusted-hits{margin-top:.9rem;display:grid;gap:.5rem}
 .tlist-home{display:grid;gap:.55rem}

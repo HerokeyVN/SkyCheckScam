@@ -36,7 +36,7 @@ async function copyUid(uid: string) {
   </article>
 </template>
 <style scoped>
-.tentry{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);backdrop-filter:blur(var(--glass-blur)) saturate(150%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(150%)}
+.tentry{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;padding:.85rem 1rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--report-card-bg);border-color:var(--report-card-border);backdrop-filter:blur(var(--report-card-blur)) saturate(125%);-webkit-backdrop-filter:blur(var(--report-card-blur)) saturate(125%)}
 .tentry-head{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .tentry-name{font-size:1rem}
 .chip-status{color:var(--ok)}

@@ -18,6 +18,9 @@ describe('facebook parser', () => {
   it('share link yields no id and does not pretend', () => { const r = parseFacebookUrl('https://www.facebook.com/share/p/abc123/'); expect(r.kind).toBe('share'); expect(r.value).toBeNull() })
   it('rejects non-facebook', () => { expect(parseFacebookUrl('https://example.com/profile.php?id=123').kind).toBe('unknown') })
   it('bare numeric id', () => { expect(parseFacebookUrl('100077349803102').kind).toBe('numeric-id') })
+  it('fb.me username link', () => { const r = parseFacebookUrl('https://fb.me/neyu.t2310'); expect(r.kind).toBe('username'); expect(r.value).toBe('neyu.t2310') })
+  it('profile.php id wins over query noise and fragments', () => { expect(parseFacebookUrl('https://www.facebook.com/profile.php?id=100077349803102&sk=about#photos').value).toBe('100077349803102') })
+  it('username with tracking query', () => { expect(parseFacebookUrl('https://www.facebook.com/neyu.t2310?mibextid=abc').value).toBe('neyu.t2310') })
 })
 describe('search ranking', () => {
   const list = [P({}), P({ id: 'SCS2', fbName: 'Tran Tue', fbUID: [], phone: null })]

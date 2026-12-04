@@ -9,7 +9,7 @@ export function parseFacebookUrl(input: string): FbParse {
   let url: URL
   try { url = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw) } catch { return { kind: 'unknown', value: null, raw } }
   const host = url.hostname.replace(/^(www\.|m\.|mbasic\.)/, '')
-  if (host !== 'facebook.com' && host !== 'fb.com') return { kind: 'unknown', value: null, raw }
+  if (host !== 'facebook.com' && host !== 'fb.com' && host !== 'fb.me') return { kind: 'unknown', value: null, raw }
   const idParam = url.searchParams.get('id')
   if (url.pathname.replace(/\/$/, '') === '/profile.php' && idParam && /^\d+$/.test(idParam)) {
     return { kind: 'numeric-id', value: idParam, raw }

@@ -69,6 +69,10 @@ function doChat() { chatStatus.value = analyzeScreenshots([{ text: chatText.valu
         <button class="btn primary">{{ t('check.checkDb') }}</button>
       </form>
       <p v-if="parsed" class="muted small pop-in">{{ t('check.fbParse') }}: kind={{ parsed.kind }}, value={{ parsed.value || t('detail.unknown') }}</p>
+      <p v-if="fbSearched && parsed?.kind === 'username'" class="muted small pop-in">
+        {{ t('check2.uidUnresolved') }}
+        <a href="https://id.traodoisub.com/" target="_blank" rel="noopener noreferrer">{{ t('check2.externalUid') }}</a>
+      </p>
       <div class="cards-grid"><Reveal v-for="(h, i) in fbHits" :key="h.profile.id" :index="i"><ProfileCard :profile="h.profile" /></Reveal></div>
       <p v-if="fbSearched && !fbHits.length" class="muted">{{ t('check.noMatch') }}</p>
     </div>

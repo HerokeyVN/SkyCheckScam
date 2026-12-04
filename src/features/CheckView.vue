@@ -2,7 +2,7 @@
 import { nextTick, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { loadDataset, type Dataset } from '../infrastructure/repository'
-import { parseFacebookUrl } from '../domain/facebook'
+import { classifyFbInput, profileUrlForUid } from '../domain/facebook'
 import { searchProfiles } from '../domain/search'
 import type { SearchHit } from '../domain/types'
 import { analyzeScreenshots } from './scanner/detection/detector'
@@ -36,13 +36,33 @@ function onTabKeys(e: KeyboardEvent) {
   nextTick(() => document.querySelector<HTMLElement>('.tool-tab.active')?.focus())
 }
 
-// --- Facebook link lookup (unchanged behaviour) ---
-const fbInput = ref(''); const parsed = ref<ReturnType<typeof parseFacebookUrl> | null>(null); const fbHits = ref<SearchHit[]>([]); const fbSearched = ref(false)
+// --- Facebook lookup: numeric UID is the primary identifier. A username
+// search is a separate, explicitly unverified state (uid_required) and never
+// borrows the exact-match result semantics. ---
+type FbState = 'idle' | 'exact_match' | 'no_exact_match' | 'uid_required' | 'invalid_input'
+const fbInput = ref(''); const fbState = ref<FbState>('idle')
+const exactHits = ref<SearchHit[]>([]); const userHits = ref<SearchHit[]>([])
+const searchedUid = ref(''); const uidInput = ref('')
+function runUidLookup(uid: string) {
+  searchedUid.value = uid
+  exactHits.value = data.value ? searchProfiles(data.value.profiles, uid, 20) : []
+  fbState.value = exactHits.value.length ? 'exact_match' : 'no_exact_match'
+}
 function doFb() {
-  parsed.value = parseFacebookUrl(fbInput.value); fbSearched.value = true
-  if (!data.value) { fbHits.value = []; return }
-  const term = parsed.value.value || fbInput.value
-  fbHits.value = searchProfiles(data.value.profiles, term, 20)
+  exactHits.value = []; userHits.value = []; searchedUid.value = ''
+  const c = classifyFbInput(fbInput.value)
+  if (c.type === 'uid') { runUidLookup(c.uid); return }
+  if (c.type === 'username') {
+    userHits.value = data.value ? searchProfiles(data.value.profiles, c.username, 20) : []
+    fbState.value = 'uid_required'; return
+  }
+  fbState.value = 'invalid_input'
+}
+function doUid() {
+  const c = classifyFbInput(uidInput.value)
+  if (c.type === 'uid') { runUidLookup(c.uid); return }
+  if (c.type === 'username') { fbState.value = 'uid_required'; return }
+  fbState.value = 'invalid_input'
 }
 
 // --- Chat excerpt analysis (same engine as screenshots, three-state result) ---
@@ -68,13 +88,35 @@ function doChat() { chatStatus.value = analyzeScreenshots([{ text: chatText.valu
         <input class="input" v-model="fbInput" :placeholder="t('check.fbPlaceholder')" />
         <button class="btn primary">{{ t('check.checkDb') }}</button>
       </form>
-      <p v-if="parsed" class="muted small pop-in">{{ t('check.fbParse') }}: kind={{ parsed.kind }}, value={{ parsed.value || t('detail.unknown') }}</p>
-      <p v-if="fbSearched && parsed?.kind === 'username'" class="muted small pop-in">
-        {{ t('check2.uidUnresolved') }}
-        <a href="https://id.traodoisub.com/" target="_blank" rel="noopener noreferrer">{{ t('check2.externalUid') }}</a>
-      </p>
-      <div class="cards-grid"><Reveal v-for="(h, i) in fbHits" :key="h.profile.id" :index="i"><ProfileCard :profile="h.profile" /></Reveal></div>
-      <p v-if="fbSearched && !fbHits.length" class="muted">{{ t('check.noMatch') }}</p>
+      <p v-if="fbState === 'invalid_input'" class="err pop-in" role="alert">{{ t('check2.invalidFb') }}</p>
+      <div v-if="fbState === 'exact_match' || fbState === 'no_exact_match'" class="pop-in">
+        <h3 class="sub-title">{{ t('check2.exactTitle') }}</h3>
+        <div class="cards-grid"><Reveal v-for="(h, i) in exactHits" :key="h.profile.id" :index="i"><ProfileCard :profile="h.profile" /></Reveal></div>
+        <p v-if="fbState === 'no_exact_match'" class="muted">{{ t('check2.noUidMatch') }}</p>
+        <p class="muted small">
+          <a :href="profileUrlForUid(searchedUid)" target="_blank" rel="noopener noreferrer">{{ t('check2.verifyProfile') }}</a>
+        </p>
+      </div>
+      <div v-if="fbState === 'uid_required'" class="guide-panel pop-in">
+        <h3 class="sub-title"><Icon name="shield" :size="18" /> {{ t('check2.guideTitle') }}</h3>
+        <p class="muted">{{ t('check2.guideDesc') }}</p>
+        <ol class="steps">
+          <li>{{ t('check2.step1') }}</li>
+          <li>{{ t('check2.step2') }}</li>
+          <li>{{ t('check2.step3') }}</li>
+        </ol>
+        <p><a class="btn" href="https://id.traodoisub.com/" target="_blank" rel="noopener noreferrer"><Icon name="external" :size="16" /> {{ t('check2.openTool') }}</a></p>
+        <p class="muted small">{{ t('check2.thirdParty') }}</p>
+        <form class="row" @submit.prevent="doUid">
+          <input class="input" v-model="uidInput" inputmode="numeric" :placeholder="t('check2.uidPlaceholder')" :aria-label="t('check2.uidSearch')" />
+          <button class="btn primary">{{ t('check2.uidSearch') }}</button>
+        </form>
+        <div v-if="userHits.length">
+          <h3 class="sub-title">{{ t('check2.refsTitle') }}</h3>
+          <p class="muted small">{{ t('check2.refsNote') }}</p>
+          <div class="cards-grid"><Reveal v-for="(h, i) in userHits" :key="h.profile.id" :index="i"><ProfileCard :profile="h.profile" /></Reveal></div>
+        </div>
+      </div>
     </div>
 
     <div v-show="tool === 'screenshot'" role="tabpanel" id="panel-screenshot" aria-labelledby="tab-screenshot">
@@ -113,6 +155,10 @@ function doChat() { chatStatus.value = analyzeScreenshots([{ text: chatText.valu
 .small{font-size:.82rem}
 .intro{margin:.1rem 0 .5rem}
 .chat-box{width:100%;resize:vertical;min-height:9rem}
+.sub-title{display:flex;align-items:center;gap:.4rem;font-size:.98rem;margin:.7rem 0 .35rem}
+.guide-panel{border:1px solid var(--border);border-radius:var(--r-md);padding:.9rem 1rem;margin-top:.7rem;background:var(--surface-muted)}
+.guide-panel .steps{margin:.4rem 0 .6rem;padding-left:1.25rem}
+.guide-panel .steps li{margin:.15rem 0}
 .guide-line{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 0}
 .guide-line a{color:var(--accent-strong)}
 </style>

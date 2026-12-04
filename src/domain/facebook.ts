@@ -26,3 +26,17 @@ export function parseFacebookUrl(input: string): FbParse {
 export function isFacebookUrl(input: string): boolean {
   return /(^|\.)facebook\.com\//i.test(input || '') || /^https?:\/\/fb\.com\//i.test(input || '')
 }
+
+// Lookup classification for the Smart Checker: the UI's result semantics are
+// driven by this, so a username can never be presented as an exact UID match.
+export type FbLookup =
+  | { type: 'uid'; uid: string }
+  | { type: 'username'; username: string }
+  | { type: 'invalid' }
+export function classifyFbInput(input: string): FbLookup {
+  const p = parseFacebookUrl(input)
+  if (p.kind === 'numeric-id' && p.value) return { type: 'uid', uid: p.value }
+  if (p.kind === 'username' && p.value) return { type: 'username', username: p.value }
+  return { type: 'invalid' }
+}
+export function profileUrlForUid(uid: string): string { return 'https://www.facebook.com/profile.php?id=' + uid }

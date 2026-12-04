@@ -41,3 +41,14 @@ describe('rules and url safety', () => {
   it('masks email', () => { expect(maskEmail('lien he abc123@gmail.com nhe')).toBe('lien he a***@gmail.com nhe') })
   it('rejects javascript urls', () => { expect(safeExternalUrl('javascript:alert(1)')).toBeNull(); expect(safeExternalUrl('https://facebook.com/x')).toBeTruthy() })
 })
+
+import { classifyFbInput, profileUrlForUid } from '../src/domain/facebook'
+describe('facebook lookup classification', () => {
+  it('profile.php URL is a uid lookup', () => { expect(classifyFbInput('https://www.facebook.com/profile.php?id=100012345678901')).toEqual({ type: 'uid', uid: '100012345678901' }) })
+  it('username URL is never a uid lookup', () => { expect(classifyFbInput('https://www.facebook.com/example.username')).toEqual({ type: 'username', username: 'example.username' }) })
+  it('bare numeric input is a uid lookup', () => { expect(classifyFbInput('100012345678901').type).toBe('uid') })
+  it('mobile URL with query and fragment', () => { expect(classifyFbInput('https://m.facebook.com/example.username?mibextid=x#y')).toEqual({ type: 'username', username: 'example.username' }) })
+  it('share and group URLs are invalid for lookup', () => { expect(classifyFbInput('https://www.facebook.com/share/p/abc/').type).toBe('invalid'); expect(classifyFbInput('https://www.facebook.com/groups/123456/').type).toBe('invalid') })
+  it('malformed input is invalid', () => { expect(classifyFbInput('not a url !!').type).toBe('invalid'); expect(classifyFbInput('').type).toBe('invalid') })
+  it('derives a manual-confirmation profile URL from a uid', () => { expect(profileUrlForUid('100012345678901')).toBe('https://www.facebook.com/profile.php?id=100012345678901') })
+})

@@ -6,6 +6,7 @@ import ReportView from '../features/ReportView.vue'
 import CheckView from '../features/CheckView.vue'
 import GuideView from '../features/GuideView.vue'
 import AppealView from '../features/AppealView.vue'
+import TrustedView from '../features/TrustedView.vue'
 import AboutView from '../features/AboutView.vue'
 export const router = createRouter({
   history: createWebHashHistory(),
@@ -18,6 +19,7 @@ export const router = createRouter({
     { path: '/check', name: 'check', component: CheckView },
     { path: '/guide', name: 'guide', component: GuideView },
     { path: '/appeal', name: 'appeal', component: AppealView },
+    { path: '/trusted', name: 'trusted', component: TrustedView },
     { path: '/about', name: 'about', component: AboutView },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],

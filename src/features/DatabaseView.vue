@@ -6,6 +6,7 @@ import { loadDataset, type Dataset } from '../infrastructure/repository'
 import { queryDatabase } from '../domain/search'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProfileRow from '../components/ProfileRow.vue'
+import Pagination from '../components/Pagination.vue'
 import Icon from '../components/Icon.vue'
 import Reveal from '../components/Reveal.vue'
 import { AnimatePresence, m as motion } from 'motion-v'
@@ -50,6 +51,16 @@ watch([category, status, query, sort], () => { page.value = 1 })
 watch([category, status, query, sort, page], () => { router.replace({ query: { cat: category.value, status: status.value, q: query.value || undefined, sort: sort.value, page: page.value } }) })
 const tabs = ['all', 'scam', 'unauthorized_linking', 'account_compromise']
 function count(cat: string) { if (!data.value) return 0; return cat === 'all' ? data.value.profiles.length : data.value.profiles.filter(p => p.categories.includes(cat as never)).length }
+const resultsTop = ref<HTMLElement | null>(null)
+function goToPage(n: number) {
+  page.value = n
+  requestAnimationFrame(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    resultsTop.value?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  })
+}
+watch(() => route.query.page, v => { const n = Number(v || 1); if (Number.isFinite(n) && n !== page.value) page.value = n })
+watch(() => result.value.pages, p => { if (page.value > p) page.value = Math.max(1, p) })
 function reset() { category.value = 'all'; status.value = 'all'; query.value = ''; sort.value = 'id'; page.value = 1 }
 </script>
 <template>
@@ -94,16 +105,12 @@ function reset() { category.value = 'all'; status.value = 'all'; query.value = '
   <p v-if="!data && !error" class="surface card state">{{ t('common.loading') }}</p>
   <p v-if="error" class="surface card state">{{ t('common.error') }} <button class="btn" @click="load">{{ t('common.retry') }}</button></p>
   <template v-if="data">
-    <p class="muted count on-bg">{{ result.total }} {{ t('db.results') }}</p>
+    <p ref="resultsTop" class="muted count on-bg">{{ result.total }} {{ t('db.results') }}</p>
     <p v-if="hasLegacy" class="legacy-note on-bg"><Icon name="shield" :size="14" /> {{ t('db.legacyNote') }}</p>
     <div v-if="view === 'cards'" class="cards-grid"><Reveal v-for="(p, i) in result.items" :key="p.id" :index="i"><ProfileCard :profile="p" /></Reveal></div>
     <div v-else class="result-list"><Reveal v-for="(p, i) in result.items" :key="p.id" :index="i"><ProfileRow :profile="p" /></Reveal></div>
     <p v-if="!result.items.length" class="surface card state empty-state"><Icon name="database" :size="28" weight="duotone" /><span>{{ t('db.empty') }}</span></p>
-    <nav class="pager" :aria-label="t('db.page')">
-      <button class="btn pager-btn" :disabled="page <= 1" @click="page--">{{ t('db.prev') }}</button>
-      <span class="pager-info">{{ t('db.page') }} {{ page }} / {{ result.pages }}</span>
-      <button class="btn pager-btn" :disabled="page >= result.pages" @click="page++">{{ t('db.next') }}</button>
-    </nav>
+    <Pagination :page="page" :pages="result.pages" @change="goToPage" />
   </template>
 </template>
 <style scoped>

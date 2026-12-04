@@ -19,6 +19,7 @@ export interface PublicProfile {
 }
 export interface LegitProfile {
   id: string; fbName: string; fbUID: string[]; bank: BankInfo[]; service: string[]
+  fbLink?: string; verificationSource?: string; lastReviewed?: string
 }
 export interface Manifest { version: string; generatedFrom: string; profileCount: number; legitCount: number; chunks: string[]; categories: Record<string, number> }
 export interface Stats { totalProfiles: number; totalLegit: number; withFbUID: number; withPhone: number; withBank: number; withLinkWarn: number; categories: Record<string, number> }

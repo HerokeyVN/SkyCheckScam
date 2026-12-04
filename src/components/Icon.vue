@@ -3,8 +3,8 @@ import { computed } from 'vue'
 import {
   PhHouse, PhShieldCheck, PhDatabase, PhFilePlus, PhBookOpen, PhScales,
   PhMagnifyingGlass, PhSlidersHorizontal, PhUser, PhPhone, PhBank, PhLink,
-  PhEnvelope, PhCaretRight, PhSun, PhMoon, PhGlobe, PhList, PhX, PhArrowSquareOut,
-  PhRows, PhSquaresFour, PhImage, PhTrash, PhFacebookLogo, PhChatCircleText
+  PhEnvelope, PhCaretRight, PhCaretLeft, PhSun, PhMoon, PhGlobe, PhList, PhX, PhArrowSquareOut,
+  PhRows, PhSquaresFour, PhImage, PhCopy, PhTrash, PhFacebookLogo, PhChatCircleText
 } from '@phosphor-icons/vue'
 
 // Single icon system for the whole app: Phosphor Icons, imported individually
@@ -25,7 +25,7 @@ const registry: Record<string, unknown> = {
   bank: PhBank,
   link: PhLink,
   mail: PhEnvelope,
-  chevron: PhCaretRight,
+  chevron: PhCaretRight, 'caret-left': PhCaretLeft,
   sun: PhSun,
   moon: PhMoon,
   globe: PhGlobe,
@@ -34,7 +34,7 @@ const registry: Record<string, unknown> = {
   external: PhArrowSquareOut,
   rows: PhRows,
   grid: PhSquaresFour,
-  image: PhImage,
+  image: PhImage, copy: PhCopy,
   trash: PhTrash,
   facebook: PhFacebookLogo,
   chat: PhChatCircleText

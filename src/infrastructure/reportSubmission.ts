@@ -79,6 +79,16 @@ export function buildFieldMap(d: ReportDraft): Record<string, string> {
 }
 
 export type Transport = (fields: Record<string, string>) => Promise<void>
+// Primary transport: fetch POST with no-cors. The response is opaque (its
+// status and body cannot be read cross-origin), so resolution only means
+// the request was dispatched - acceptance stays unverified by design.
+// Some mobile browsers silently drop cross-origin form posts targeted at
+// hidden iframes, which is why fetch is primary and iframe is the fallback.
+export const fetchTransport: Transport = async (fields) => {
+  const body = new URLSearchParams()
+  for (const [k, v] of Object.entries(fields)) body.set(k, v)
+  await fetch(FORM_RESPONSE_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString() })
+}
 export const iframeTransport: Transport = (fields) => new Promise((resolve) => {
   const iframe = document.createElement('iframe')
   iframe.name = 'scs-report-iframe'; iframe.style.display = 'none'
@@ -99,6 +109,9 @@ export const iframeTransport: Transport = (fields) => new Promise((resolve) => {
   setTimeout(done, 6000)
 })
 
-export async function submitReport(d: ReportDraft, transport: Transport = iframeTransport): Promise<'unverified' | 'failed'> {
+export const defaultTransport: Transport = async (fields) => {
+  try { await fetchTransport(fields) } catch { await iframeTransport(fields) }
+}
+export async function submitReport(d: ReportDraft, transport: Transport = defaultTransport): Promise<'unverified' | 'failed'> {
   try { await transport(buildFieldMap(d)); return 'unverified' } catch { return 'failed' }
 }

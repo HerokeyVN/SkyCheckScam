@@ -1,77 +1,243 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { submitToGoogleForms, FORM_ENTRIES } from '../infrastructure/forms'
+import { emptyDraft, validateStep, buildDescription, buildDetailsBlock, composeContactInfo, cleanEvidenceUrls, type ReportCategory } from '../domain/report'
+import { classifyFbInput } from '../domain/facebook'
+import { searchProfiles } from '../domain/search'
+import { loadDataset, type Dataset } from '../infrastructure/repository'
+import { buildPrefillUrl } from '../infrastructure/reportSubmission'
+import { runOcr, extractCandidates } from '../infrastructure/ocr'
+import UidAssistancePanel from '../components/UidAssistancePanel.vue'
+import ProfileCard from '../components/ProfileCard.vue'
+import Reveal from '../components/Reveal.vue'
+import Icon from '../components/Icon.vue'
+
 const { t } = useI18n()
-const category = ref<'scam'|'unauthorized_linking'|'account_compromise'>('scam')
-const contact = ref(''); const scamType = ref(''); const desc = ref(''); const eventDate = ref('')
-const warnLinks = ref(''); const evidence = ref(''); const reporter = ref('')
-const provider = ref(''); const accessRoute = ref(''); const ownerAccess = ref('unknown'); const linkPersists = ref('unknown'); const resolution = ref('')
-const submitted = ref(false); const errors = ref<string[]>([]); const sending = ref(false)
-function submit() {
-  errors.value = []
-  if (!contact.value.trim()) errors.value.push('contact')
-  if (!desc.value.trim()) errors.value.push('desc')
-  if (category.value === 'scam' && !scamType.value) errors.value.push('type')
-  if (errors.value.length || sending.value) return
-  sending.value = true
-  let description = desc.value
-  if (category.value === 'unauthorized_linking') description += `\n[linking] provider=${provider.value}; accessRoute=${accessRoute.value}; ownerAccess=${ownerAccess.value}; linkPersists=${linkPersists.value}; resolution=${resolution.value}`
-  if (category.value === 'account_compromise') description += `\n[compromise] accessRoute=${accessRoute.value}; ownerAccess=${ownerAccess.value}; resolution=${resolution.value}`
-  if (eventDate.value) description += `\n[eventDate] ${eventDate.value}`
-  const typeLabel = category.value === 'scam' ? scamType.value : category.value
-  submitToGoogleForms({
-    [FORM_ENTRIES.contactInfo]: contact.value,
-    [FORM_ENTRIES.scamType]: typeLabel,
-    [FORM_ENTRIES.description]: description,
-    [FORM_ENTRIES.warningLinks]: warnLinks.value,
-    [FORM_ENTRIES.evidenceUrl]: evidence.value,
-    [FORM_ENTRIES.reporterContact]: reporter.value
-  })
-  submitted.value = true
-  setTimeout(() => { sending.value = false }, 1500)
+const draft = reactive(emptyDraft())
+const step = ref(1)
+const errorCodes = ref<string[]>([])
+const opened = ref(false)
+const data = ref<Dataset | null>(null)
+onMounted(async () => { try { data.value = await loadDataset() } catch { /* duplicate check is optional */ } })
+
+const CATS: { key: ReportCategory; icon: string; label: string; desc: string }[] = [
+  { key: 'scam', icon: 'bank', label: 'report2.catScam', desc: 'report2.catScamD' },
+  { key: 'unauthorized_linking', icon: 'link', label: 'report2.catLinking', desc: 'report2.catLinkingD' },
+  { key: 'account_takeover', icon: 'user', label: 'report2.catTakeover', desc: 'report2.catTakeoverD' },
+  { key: 'other', icon: 'report', label: 'report2.catOther', desc: 'report2.catOtherD' },
+]
+const STEP_KEYS = ['report2.s1', 'report2.s2', 'report2.s3', 'report2.s4', 'report2.s5']
+const fbClass = computed(() => classifyFbInput(draft.fbUrl))
+function onFbUrl() {
+  const c = fbClass.value
+  if (c.type === 'uid' && !draft.fbUid) draft.fbUid = c.uid
 }
+const dupHits = computed(() => {
+  if (!data.value) return []
+  const needle = draft.fbUid.trim() || draft.fbUrl.trim() || draft.fbName.trim()
+  if (!needle) return []
+  return searchProfiles(data.value.profiles, needle, 12).filter(h => h.kind === 'exact-identifier' || h.kind === 'exact-name').slice(0, 3)
+})
+const ERR_KEY: Record<string, string> = { identity: 'report2.errIdentity', uidFormat: 'report2.errUid', description: 'report2.errDesc', subtype: 'report2.errSubtype', confirm: 'report2.errConfirm' }
+function goNext() {
+  const errs = validateStep(draft, step.value)
+  errorCodes.value = errs
+  if (errs.length) return
+  if (step.value < 5) step.value++
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+function goBack() { errorCodes.value = []; if (step.value > 1) step.value-- }
+function jumpTo(n: number) { errorCodes.value = []; step.value = n }
+// OCR suggestions (on-device only, inserted only after user confirmation)
+const ocrBusy = ref(false); const ocrPct = ref(0); const ocrText = ref('')
+const ocrCandidates = computed(() => extractCandidates(ocrText.value))
+function onOcrFile(e: Event) {
+  const file = (e.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  ocrBusy.value = true; ocrPct.value = 0
+  const h = runOcr(file, p => { ocrPct.value = p })
+  h.promise.then(text => { ocrText.value = text }).catch(() => { ocrText.value = '' }).finally(() => { ocrBusy.value = false })
+}
+function insertOcr(line: string) { draft.description = (draft.description ? draft.description + '\n' : '') + line }
+function openForm() {
+  const errs = validateStep(draft, 5)
+  errorCodes.value = errs
+  if (errs.length) return
+  window.open(buildPrefillUrl(draft), '_blank', 'noopener')
+  opened.value = true
+}
+const evidenceList = computed(() => cleanEvidenceUrls(draft))
 </script>
 <template>
-  <h1 class="page-title">{{ t('report.title') }}</h1>
-  <form class="surface card form" @submit.prevent="submit" novalidate>
-    <label>{{ t('report.chooseCategory') }}
-      <select class="input" v-model="category">
-        <option value="scam">{{ t('category.scam') }}</option>
-        <option value="unauthorized_linking">{{ t('category.unauthorized_linking') }}</option>
-        <option value="account_compromise">{{ t('category.account_compromise') }}</option>
-      </select>
-    </label>
-    <p v-if="category !== 'scam'" class="warn">{{ t('report.warningLinking') }}</p>
-    <label>{{ t('report.contact') }} * <input class="input" v-model="contact" required /></label>
-    <label v-if="category === 'scam'">{{ t('report.type') }} *
-      <select class="input" v-model="scamType" required>
-        <option value="">-</option><option>Account Theft</option><option>Payment Without Delivery</option><option>Fake Middleman</option><option>Fake Screenshots/Evidence</option><option>Other</option>
-      </select>
-    </label>
-    <template v-if="category === 'unauthorized_linking'">
-      <label>{{ t('report.provider') }} <input class="input" v-model="provider" placeholder="Google / Nintendo / Apple / Facebook / PlayStation / Xbox" /></label>
-      <label>{{ t('report.accessRoute') }} <input class="input" v-model="accessRoute" /></label>
-      <label>{{ t('report.ownerAccess') }} <select class="input" v-model="ownerAccess"><option value="yes">{{ t('report.yes') }}</option><option value="no">{{ t('report.no') }}</option><option value="unknown">{{ t('report.unknown') }}</option></select></label>
-      <label>{{ t('report.linkPersists') }} <select class="input" v-model="linkPersists"><option value="yes">{{ t('report.yes') }}</option><option value="no">{{ t('report.no') }}</option><option value="unknown">{{ t('report.unknown') }}</option></select></label>
-      <label>{{ t('report.resolution') }} <textarea class="input" v-model="resolution"></textarea></label>
-    </template>
-    <template v-if="category === 'account_compromise'">
-      <label>{{ t('report.accessRoute') }} <input class="input" v-model="accessRoute" /></label>
-      <label>{{ t('report.ownerAccess') }} <select class="input" v-model="ownerAccess"><option value="yes">{{ t('report.yes') }}</option><option value="no">{{ t('report.no') }}</option><option value="unknown">{{ t('report.unknown') }}</option></select></label>
-      <label>{{ t('report.resolution') }} <textarea class="input" v-model="resolution"></textarea></label>
-    </template>
-    <label>{{ t('report.desc') }} * <textarea class="input" v-model="desc" required></textarea></label>
-    <label>{{ t('report.eventDate') }} <input class="input" type="date" v-model="eventDate" /></label>
-    <label>{{ t('report.warnLinks') }} <textarea class="input" v-model="warnLinks"></textarea></label>
-    <label>{{ t('report.evidence') }} <input class="input" v-model="evidence" /></label>
-    <label>{{ t('report.reporter') }} <input class="input" v-model="reporter" /></label>
-    <p v-if="errors.length" class="err" role="alert">Please fill in all required fields: {{ errors.join(', ') }}</p>
-    <p v-if="submitted" class="ok" role="status">{{ t('report.submitted') }}</p>
-    <button class="btn primary" type="submit" :disabled="sending">{{ t('report.submit') }}</button>
-  </form>
+  <div class="wizard">
+    <h1 class="page-title">{{ t('report.title') }}</h1>
+    <div class="progress-head">
+      <span class="muted">{{ t('report2.stepOf', { n: step }) }} · {{ t(STEP_KEYS[step - 1]) }}</span>
+      <div class="progress-track"><div class="progress-fill" :style="{ width: (step / 5 * 100) + '%' }" /></div>
+    </div>
+
+    <section v-if="step === 1" class="surface card block">
+      <h2>{{ t('report2.s1') }}</h2>
+      <div class="cat-grid">
+        <button v-for="c in CATS" :key="c.key" type="button" class="cat-card" :class="{ active: draft.category === c.key }" :aria-pressed="draft.category === c.key" @click="draft.category = c.key">
+          <Icon :name="c.icon" :size="22" weight="duotone" />
+          <strong>{{ t(c.label) }}</strong>
+          <span class="muted small">{{ t(c.desc) }}</span>
+        </button>
+      </div>
+    </section>
+
+    <section v-if="step === 2" class="surface card block">
+      <h2>{{ t('report2.s2') }}</h2>
+      <label>{{ t('report2.fbUrl') }} <input class="input" v-model="draft.fbUrl" @change="onFbUrl" placeholder="https://www.facebook.com/..." /></label>
+      <UidAssistancePanel v-if="fbClass.type === 'username'" @check-uid="(u: string) => { draft.fbUid = u }" />
+      <label>{{ t('report2.fbUid') }} <input class="input" v-model="draft.fbUid" inputmode="numeric" /></label>
+      <label>{{ t('report2.fbName') }} <input class="input" v-model="draft.fbName" /></label>
+      <label>{{ t('report2.otherId') }} <input class="input" v-model="draft.otherId" /></label>
+      <div v-if="dupHits.length" class="dup-box">
+        <h3>{{ t('report2.dupTitle') }}</h3>
+        <p class="muted small">{{ t('report2.dupNote') }}</p>
+        <div class="cards-grid"><Reveal v-for="(h, i) in dupHits" :key="h.profile.id" :index="i"><ProfileCard :profile="h.profile" preview /></Reveal></div>
+      </div>
+    </section>
+
+    <section v-if="step === 3" class="surface card block">
+      <h2>{{ t('report2.s3') }}</h2>
+      <template v-if="draft.category === 'scam'">
+        <label>{{ t('report2.subtype') }} *
+          <select class="input" v-model="draft.scamSubtype">
+            <option value="">-</option><option>Account Theft</option><option>Payment Without Delivery</option><option>Fake Middleman</option><option>Fake Screenshots/Evidence</option><option>Other</option>
+          </select>
+        </label>
+        <label>{{ t('report2.transactionType') }}
+          <select class="input" v-model="draft.transactionType">
+            <option value="">-</option>
+            <option value="Sky account trading">{{ t('report2.txAccount') }}</option>
+            <option value="Hearts">{{ t('report2.txHearts') }}</option>
+            <option value="IAP">{{ t('report2.txIap') }}</option>
+            <option value="Season Pass">{{ t('report2.txPass') }}</option>
+            <option value="Middleman transaction">{{ t('report2.txMidman') }}</option>
+            <option value="Other">{{ t('report2.txOther') }}</option>
+          </select>
+        </label>
+        <label>{{ t('report2.agreed') }} <input class="input" v-model="draft.agreed" /></label>
+        <label>{{ t('report2.amount') }} <input class="input" v-model="draft.amount" /></label>
+        <label>{{ t('report2.transferred') }}
+          <select class="input" v-model="draft.transferred"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+        <label>{{ t('report2.delivered') }}
+          <select class="input" v-model="draft.delivered"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="partial">{{ t('report2.deliveredPartial') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+      </template>
+      <template v-else-if="draft.category === 'unauthorized_linking'">
+        <p class="warn">{{ t('report2.privacyWarn') }}</p>
+        <label>{{ t('report2.originalProvider') }} <input class="input" v-model="draft.originalProvider" placeholder="Google / Nintendo / Apple / Facebook / PlayStation / Xbox" /></label>
+        <label>{{ t('report2.linkedProvider') }} <input class="input" v-model="draft.linkedProvider" /></label>
+        <label>{{ t('report2.accessHow') }} <input class="input" v-model="draft.accessHow" /></label>
+        <label>{{ t('report2.linkAuthorized') }}
+          <select class="input" v-model="draft.linkAuthorized"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+        <label>{{ t('report2.linkRemains') }}
+          <select class="input" v-model="draft.linkRemains"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+        <label>{{ t('report2.canLogin') }}
+          <select class="input" v-model="draft.canLogin"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+        <label>{{ t('report2.supportContacted') }}
+          <select class="input" v-model="draft.supportContacted"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+      </template>
+      <template v-else-if="draft.category === 'account_takeover'">
+        <label>{{ t('report2.affectedLogin') }} <input class="input" v-model="draft.accessHow" /></label>
+        <label>{{ t('report2.canLogin') }}
+          <select class="input" v-model="draft.canLogin"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+        <label>{{ t('report2.changesObserved') }} <textarea class="input" v-model="draft.changesObserved"></textarea></label>
+        <label>{{ t('report2.recoveryAttempts') }} <textarea class="input" v-model="draft.recoveryAttempts"></textarea></label>
+        <label>{{ t('report2.supportContacted') }}
+          <select class="input" v-model="draft.supportContacted"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
+        </label>
+      </template>
+      <label>{{ t('report2.incidentDate') }} <input class="input" v-model="draft.incidentDate" placeholder="25/12/2026" /></label>
+      <label>{{ t('report2.tlStart') }} <textarea class="input" v-model="draft.timelineStart"></textarea></label>
+      <label>{{ t('report2.tlAgreed') }} <textarea class="input" v-model="draft.timelineAgreed"></textarea></label>
+      <label>{{ t('report2.tlHappened') }} <textarea class="input" v-model="draft.timelineHappened"></textarea></label>
+      <label>{{ t('report2.tlOutcome') }} <textarea class="input" v-model="draft.timelineOutcome"></textarea></label>
+      <label>{{ t('report2.descFree') }} <textarea class="input" v-model="draft.description"></textarea></label>
+    </section>
+
+    <section v-if="step === 4" class="surface card block">
+      <h2>{{ t('report2.s4') }}</h2>
+      <p class="warn">{{ t('report2.privacyWarn') }}</p>
+      <label>{{ t('report2.evidence') }}</label>
+      <div v-for="(u, i) in draft.evidenceUrls" :key="i" class="row">
+        <input class="input" v-model="draft.evidenceUrls[i]" placeholder="https://..." />
+        <button v-if="draft.evidenceUrls.length > 1" type="button" class="btn" @click="draft.evidenceUrls.splice(i, 1)"><Icon name="trash" :size="15" /></button>
+      </div>
+      <p><button type="button" class="btn" @click="draft.evidenceUrls.push('')"><Icon name="report" :size="15" /> {{ t('report2.addEvidence') }}</button></p>
+      <label>{{ t('report2.warnLinks') }} <textarea class="input" v-model="draft.warningLinks"></textarea></label>
+      <label>{{ t('report2.reporterContact') }} <input class="input" v-model="draft.reporterContact" /></label>
+      <div class="ocr-box">
+        <h3>{{ t('report2.ocrTitle') }}</h3>
+        <input type="file" accept="image/png,image/jpeg,image/webp" @change="onOcrFile" />
+        <p v-if="ocrBusy" class="muted">OCR {{ ocrPct }}%</p>
+        <template v-if="!ocrBusy && ocrText">
+          <p class="muted small">{{ t('report2.ocrSuggest') }}</p>
+          <p v-if="!ocrCandidates.length" class="muted small">{{ t('report2.ocrNone') }}</p>
+          <div v-for="(c, i) in ocrCandidates" :key="i" class="row"><code class="ocr-line">{{ c }}</code><button type="button" class="btn" @click="insertOcr(c)">{{ t('report2.ocrInsert') }}</button></div>
+        </template>
+      </div>
+    </section>
+
+    <section v-if="step === 5" class="surface card block">
+      <h2>{{ t('report2.s5') }}</h2>
+      <h3>{{ t('report2.reviewCategory') }} <button type="button" class="btn mini" @click="jumpTo(1)">{{ t('report2.edit') }}</button></h3>
+      <p>{{ t('report2.cat' + (draft.category === 'scam' ? 'Scam' : draft.category === 'unauthorized_linking' ? 'Linking' : draft.category === 'account_takeover' ? 'Takeover' : 'Other')) }}</p>
+      <h3>{{ t('report2.reviewIdentity') }} <button type="button" class="btn mini" @click="jumpTo(2)">{{ t('report2.edit') }}</button></h3>
+      <p class="pre">{{ composeContactInfo(draft) || t('report2.none') }}</p>
+      <h3>{{ t('report2.reviewDetails') }} <button type="button" class="btn mini" @click="jumpTo(3)">{{ t('report2.edit') }}</button></h3>
+      <p class="pre">{{ buildDescription(draft) || t('report2.none') }}</p>
+      <p class="pre muted" v-if="buildDetailsBlock(draft)">{{ buildDetailsBlock(draft) }}</p>
+      <h3>{{ t('report2.reviewEvidence') }} <button type="button" class="btn mini" @click="jumpTo(4)">{{ t('report2.edit') }}</button></h3>
+      <p class="pre">{{ evidenceList.length ? evidenceList.join('\n') : t('report2.none') }}</p>
+      <h3>{{ t('report2.reviewContact') }}</h3>
+      <p>{{ draft.reporterContact || t('report2.none') }}</p>
+      <label class="confirm"><input type="checkbox" v-model="draft.confirmAccurate" /> {{ t('report2.confirmLabel') }}</label>
+      <p class="muted">{{ t('report2.handoffNote') }}</p>
+      <p><button type="button" class="btn primary" @click="openForm"><Icon name="external" :size="16" /> {{ t('report2.openForm') }}</button></p>
+      <p v-if="opened" class="ok" role="status">{{ t('report2.openedNote') }}</p>
+    </section>
+
+    <p v-if="errorCodes.length" class="err" role="alert">
+      <span v-for="c in errorCodes" :key="c">{{ t(ERR_KEY[c] || 'report2.errIdentity') }}<br /></span>
+    </p>
+    <div class="wizard-nav">
+      <button v-if="step > 1" type="button" class="btn" @click="goBack">{{ t('report2.back') }}</button>
+      <span v-else />
+      <button v-if="step < 5" type="button" class="btn primary" @click="goNext">{{ t('report2.next') }}</button>
+    </div>
+  </div>
 </template>
 <style scoped>
-.form{display:grid;gap:1rem;max-width:var(--read-max)} label{display:grid;gap:.35rem}
-.warn{border:1px solid var(--warn);padding:.7rem;border-radius:12px}.err{color:var(--danger)}.ok{color:var(--ok)}
+.wizard{max-width:780px;margin:0 auto}
+.progress-head{display:grid;gap:.4rem;margin-bottom:1rem}
+.progress-track{height:6px;border-radius:999px;background:var(--surface-muted);overflow:hidden}
+.progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .22s ease}
+.block{display:grid;gap:.9rem}
+.block label{display:grid;gap:.35rem}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cat-card{display:grid;gap:.3rem;text-align:left;padding:.85rem;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-muted);color:var(--ink);cursor:pointer;min-height:44px}
+.cat-card.active{border-color:var(--accent);background:var(--accent-soft)}
+.warn{border:1px solid var(--warn);padding:.7rem;border-radius:12px}
+.err{color:var(--danger)}
+.ok{color:var(--ok)}
+.pre{white-space:pre-wrap;word-break:break-word}
+.mini{min-height:30px;padding:.1rem .6rem;font-size:.8rem}
+.confirm{display:flex;gap:.5rem;align-items:flex-start}
+.wizard-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
+.dup-box{border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem}
+.ocr-box{border-top:1px solid var(--border);padding-top:.8rem;display:grid;gap:.5rem}
+.ocr-line{word-break:break-all;font-size:.82rem}
+@media (max-width:640px){.cat-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.progress-fill{transition:none}}
 </style>

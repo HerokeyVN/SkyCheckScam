@@ -216,7 +216,13 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
       </div>
     </section>
 
-    <section v-if="step === 5" class="surface card block">
+    <section v-if="step === 5 && submitState === 'unverified'" class="surface card block done-box">
+      <div class="done-icon"><Icon name="check-circle" :size="54" weight="duotone" /></div>
+      <h2>{{ t('report2.doneTitle') }}</h2>
+      <p class="muted">{{ t('report2.doneText') }}</p>
+      <p class="row done-actions"><button type="button" class="btn primary" @click="newReport">{{ t('report2.newReport') }}</button><RouterLink class="btn" to="/">{{ t('report2.doneHome') }}</RouterLink></p>
+    </section>
+    <section v-if="step === 5 && submitState !== 'unverified'" class="surface card block">
       <h2>{{ t('report2.s5') }}</h2>
       <h3>{{ t('report2.reviewCategory') }} <button type="button" class="btn mini" @click="jumpTo(1)">{{ t('report2.edit') }}</button></h3>
       <p>{{ t('report2.cat' + (draft.category === 'scam' ? 'Scam' : draft.category === 'unauthorized_linking' ? 'Linking' : draft.category === 'account_takeover' ? 'Takeover' : 'Other')) }}</p>
@@ -233,9 +239,8 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
       <p>{{ draft.reporterContact || t('report2.none') }}</p>
       <label class="confirm"><input type="checkbox" v-model="draft.confirmAccurate" /> {{ t('report2.confirmLabel') }}</label>
       <p><button type="button" class="btn primary" :disabled="submitState === 'submitting'" @click="doSubmit">{{ submitState === 'submitting' ? t('report2.sending') : t('report.submit') }}</button></p>
-      <p v-if="submitState === 'unverified'" class="warn" role="status">{{ t('report2.unverifiedMsg') }}</p>
       <p v-if="submitState === 'failed'" class="err" role="alert">{{ t('report2.failedMsg') }}</p>
-      <p v-if="submitState === 'unverified' || submitState === 'failed'"><button type="button" class="btn" @click="newReport">{{ t('report2.newReport') }}</button></p>
+      <p v-if="submitState === 'failed'"><button type="button" class="btn" @click="newReport">{{ t('report2.newReport') }}</button></p>
       <details class="fallback">
         <summary>{{ t('report2.fallbackTitle') }}</summary>
         <p class="muted small"><a :href="buildPrefillUrl(draft)" target="_blank" rel="noopener noreferrer">{{ t('report2.fallbackLink') }}</a></p>
@@ -245,7 +250,7 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
     <p v-if="errorCodes.length" class="err" role="alert">
       <span v-for="c in errorCodes" :key="c">{{ t(ERR_KEY[c] || 'report2.errIdentity') }}<br /></span>
     </p>
-    <div class="wizard-nav">
+    <div class="wizard-nav" v-if="!(step === 5 && submitState === 'unverified')">
       <button v-if="step > 1" type="button" class="btn" @click="goBack">{{ t('report2.back') }}</button>
       <span v-else />
       <button v-if="step < 5" type="button" class="btn primary" @click="goNext">{{ t('report2.next') }}</button>
@@ -267,13 +272,17 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
 .ok{color:var(--ok)}
 .pre{white-space:pre-wrap;word-break:break-word}
 .mini{min-height:30px;padding:.1rem .6rem;font-size:.8rem}
-.confirm{display:flex;gap:.5rem;align-items:flex-start}
+.block .confirm{display:flex;align-items:flex-start;gap:.6rem;text-align:left;cursor:pointer;line-height:1.5}
+.block .confirm input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;margin-top:.15rem;accent-color:var(--accent)}
 .wizard-nav{display:flex;justify-content:space-between;gap:.6rem;margin-top:1rem}
 .dup-box{border:1px solid var(--border);border-radius:var(--r-md);padding:.8rem}
 .ocr-box{border-top:1px solid var(--border);padding-top:.8rem;display:grid;gap:.5rem}
 .ocr-line{word-break:break-all;font-size:.82rem}
 .review-lines{list-style:none;padding:0;margin:.2rem 0;display:grid;gap:.25rem}
 .fallback summary{cursor:pointer;color:var(--muted)}
+.done-box{text-align:center;display:grid;gap:.6rem;justify-items:center;padding:2.2rem 1.2rem}
+.done-icon{color:var(--accent)}
+.done-actions{justify-content:center}
 @media (max-width:640px){.cat-grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.progress-fill{transition:none}}
 </style>

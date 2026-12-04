@@ -4,7 +4,7 @@ import {
   PhHouse, PhShieldCheck, PhDatabase, PhFilePlus, PhBookOpen, PhScales,
   PhMagnifyingGlass, PhSlidersHorizontal, PhUser, PhPhone, PhBank, PhLink,
   PhEnvelope, PhCaretRight, PhCaretLeft, PhSun, PhMoon, PhGlobe, PhList, PhX, PhArrowSquareOut,
-  PhRows, PhSquaresFour, PhImage, PhCopy, PhTrash, PhFacebookLogo, PhChatCircleText
+  PhRows, PhSquaresFour, PhImage, PhCopy, PhTrash, PhFacebookLogo, PhChatCircleText, PhCheckCircle
 } from '@phosphor-icons/vue'
 
 // Single icon system for the whole app: Phosphor Icons, imported individually
@@ -36,7 +36,7 @@ const registry: Record<string, unknown> = {
   grid: PhSquaresFour,
   image: PhImage, copy: PhCopy,
   trash: PhTrash,
-  facebook: PhFacebookLogo,
+  facebook: PhFacebookLogo, 'check-circle': PhCheckCircle,
   chat: PhChatCircleText
 }
 const props = withDefaults(defineProps<{

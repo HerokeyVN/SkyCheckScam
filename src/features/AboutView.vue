@@ -13,7 +13,7 @@ const { t } = useI18n()
     <p class="muted">{{ t('about.dataNote') }}</p>
     <p class="links">
       <a class="btn" href="https://www.facebook.com/groups/510031354073585" target="_blank" rel="noopener noreferrer"><Icon name="facebook" :size="17" /> {{ t('about.group') }}</a>
-      <a class="btn" href="https://discord.gg/qjnenSWA6N" target="_blank" rel="noopener noreferrer"><Icon name="user" :size="17" /> {{ t('about.contact') }}</a>
+      <a class="btn" href="https://discord.com/users/553774862057865226" target="_blank" rel="noopener noreferrer"><Icon name="user" :size="17" /> {{ t('about.contact') }}</a>
       <RouterLink class="btn" to="/appeal"><Icon name="appeal" :size="17" /> {{ t('nav.appeal') }}</RouterLink>
     </p>
   </section>

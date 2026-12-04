@@ -92,7 +92,7 @@ const bottomLinks = [
       <footer class="footer">
         <p class="foot-line"><strong>SkyCheckScam</strong> <span class="muted">© {{ year }}</span></p>
         <p class="foot-links">
-          <a href="https://discord.gg/qjnenSWA6N" target="_blank" rel="noopener noreferrer">Contact</a>
+          <a href="https://discord.com/users/553774862057865226" target="_blank" rel="noopener noreferrer">Contact</a>
           <span class="dot" aria-hidden="true">·</span>
           <RouterLink to="/appeal">{{ t('nav.appeal') }}</RouterLink>
           <span class="dot" aria-hidden="true">·</span>

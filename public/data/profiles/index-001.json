@@ -1,0 +1,2513 @@
+{
+ "data": [
+  {
+   "id": "SCS1",
+   "fbName": "Jessica Valentina/Yu Jin",
+   "realName": "LE THI NGOC HUYEN Vietcombank 1017013673 \n632228386 mb bank Nguyen Duc Manh\nNGUYEN TRONG PHUC mb bank 0384912326\n13374451 ACB Nguyen Trong Phuc",
+   "fbUID": [],
+   "phone": "0175104567010164",
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "HUE",
+     "name": "31100101389264 vp bank VU"
+    },
+    {
+     "bankName": "bank",
+     "bankNumber": "00001486523",
+     "name": "Nguyen Xuan Duy tp"
+    },
+    {
+     "bankName": "Bank",
+     "bankNumber": "33333456782006",
+     "name": "Nguyen Xuan Duy MB"
+    },
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "19034810648018",
+     "name": "Pham Phuoc Thanh"
+    },
+    {
+     "bankName": "Huệ",
+     "bankNumber": "0868803941",
+     "name": "Momo Vũ Thị"
+    },
+    {
+     "bankName": "-",
+     "bankNumber": "19034810648018",
+     "name": "Pham Phuoc Thanh - Techcombank"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/rGUpLTq5jLC21SV7/\nhttps://www.facebook.com/share/p/BZ6Ymn9Bp8gDWdh7/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS1"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS2",
+   "fbName": "h***@gmail.com\nc***@gmail.com",
+   "realName": "Manh Manh",
+   "fbUID": [],
+   "phone": "0175104567010164",
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "HUE",
+     "name": "31100101389264 vp bank VU"
+    },
+    {
+     "bankName": "bank",
+     "bankNumber": "00001486523",
+     "name": "Nguyen Xuan Duy tp"
+    },
+    {
+     "bankName": "Bank",
+     "bankNumber": "33333456782006",
+     "name": "Nguyen Xuan Duy MB"
+    },
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "19034810648018",
+     "name": "Pham Phuoc Thanh"
+    },
+    {
+     "bankName": "Huệ",
+     "bankNumber": "0868803941",
+     "name": "Momo Vũ Thị"
+    },
+    {
+     "bankName": "-",
+     "bankNumber": "19034810648018",
+     "name": "Pham Phuoc Thanh - Techcombank"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/dKfrnLoPn6Tb1Den/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS2"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS3",
+   "fbName": "Anh Duy",
+   "realName": "31100101389264 vp bank VU THI HUE\nNguyen Xuan Duy tp bank 00001486523\nNguyen Xuan Duy MB Bank 33333456782006\nPham Phuoc Thanh Techcombank 19034810648018\nMomo Vũ Thị Huệ 0868803941\nPham Phuoc Thanh - Techcombank - 19034810648018",
+   "fbUID": [
+    "100091565045628"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/qiaNj8aQxDviGPti/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS3"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS4",
+   "fbName": "31100101389264 vp bank VU THI HUE\nNguyen Xuan Duy tp bank 00001486523\nNguyen Xuan Duy MB Bank 33333456782006\nPham Phuoc Thanh Techcombank 19034810648018\nMomo Vũ Thị Huệ 0868803941\nPham Phuoc Thanh - Techcombank - 19034810648018",
+   "realName": "Yeong Jan",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/qiaNj8aQxDviGPti/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS4"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS5",
+   "fbName": "Yeong Jan",
+   "realName": "MB",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/qiaNj8aQxDviGPti/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS5"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS6",
+   "fbName": "t***@gmail.com",
+   "realName": "PHAN TRAN NGOC DUYEN",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS6"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS7",
+   "fbName": "Cid Kagenou",
+   "realName": "y***@gmail.com",
+   "fbUID": [
+    "61560591364437"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS7"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS8",
+   "fbName": "Đậu Hũ Ki",
+   "realName": "Card",
+   "fbUID": [
+    "100090908191973"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS8"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS9",
+   "fbName": "Ngọc Ánh",
+   "realName": "Techcombank",
+   "fbUID": [
+    "61553074079069"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS9"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS10",
+   "fbName": "Nguyễn Nhi (Meo Two)\n Hoa Le",
+   "realName": "NGUYEN VO HONG PHUC",
+   "fbUID": [
+    "100091552458123"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS10"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS11",
+   "fbName": "Đặng Hoàng Phong",
+   "realName": "Nguyễn Phúc",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS11"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS12",
+   "fbName": "Nguyễn Phúc",
+   "realName": "Lyn Lyn",
+   "fbUID": [
+    "100089482457066"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS12"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS13",
+   "fbName": "Lyn Lyn",
+   "realName": "Ling Ling",
+   "fbUID": [
+    "100095441944792"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS13"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS14",
+   "fbName": "Ling Ling",
+   "realName": "Na Na",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS14"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS15",
+   "fbName": "Na Na",
+   "realName": "Agribank",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS15"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS16",
+   "fbName": "Ang Phương",
+   "realName": "PHAM MANH CUONG",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS16"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS17",
+   "fbName": "Thiên Kim",
+   "realName": "NGUYEN TRAM ANH",
+   "fbUID": [
+    "100079981472541"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS17"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS18",
+   "fbName": "Trần Tâm",
+   "realName": "Nam Thành Nguyễn",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "3812287 ACB Nguyen Ngoc"
+    },
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "8007041151949 BVbank Nguyen Ngoc"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS18"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS19",
+   "fbName": "Nam Thành Nguyễn",
+   "realName": "Vietinbank",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "3812287 ACB Nguyen Ngoc"
+    },
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "8007041151949 BVbank Nguyen Ngoc"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS19"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS20",
+   "fbName": "Lan Anh",
+   "realName": "Trịnh Linh",
+   "fbUID": [
+    "100093628762002"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "3812287 ACB Nguyen Ngoc"
+    },
+    {
+     "bankName": "Chau",
+     "bankNumber": "Dung",
+     "name": "8007041151949 BVbank Nguyen Ngoc"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS20"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS21",
+   "fbName": "Trịnh Linh",
+   "realName": "3812287 ACB Nguyen Ngoc Chau Dung\n8007041151949 BVbank Nguyen Ngoc Chau Dung",
+   "fbUID": [
+    "100093048914652"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "8992000456789 HỒ MINH THANH"
+    },
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "52004062002 TRẦN ĐỨC HOÀNG"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS21"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS22",
+   "fbName": "Nhược Lam",
+   "realName": "SCB",
+   "fbUID": [],
+   "phone": "0901684864",
+   "bank": [
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "8992000456789 HỒ MINH THANH"
+    },
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "52004062002 TRẦN ĐỨC HOÀNG"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/aYFt7CruDa6uTFBm/\nhttps://www.facebook.com/share/p/eH6zM33LXwuGyiXb/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS22"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS23",
+   "fbName": "Bảo Lam Trần",
+   "realName": "t lười liệt kê ra quá",
+   "fbUID": [],
+   "phone": "0901684864",
+   "bank": [
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "8992000456789 HỒ MINH THANH"
+    },
+    {
+     "bankName": "MB",
+     "bankNumber": "BANK",
+     "name": "52004062002 TRẦN ĐỨC HOÀNG"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/aYFt7CruDa6uTFBm/\nhttps://www.facebook.com/share/p/eH6zM33LXwuGyiXb/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS23"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS24",
+   "fbName": "0901684864",
+   "realName": "Windyy Ji (Hêh)",
+   "fbUID": [],
+   "phone": "0865812543",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS24"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS25",
+   "fbName": "Windyy Ji (Hêh)",
+   "realName": "MB",
+   "fbUID": [
+    "100016830524037"
+   ],
+   "phone": "0865812543",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS25"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS26",
+   "fbName": "Chang Chang",
+   "realName": "0865812543",
+   "fbUID": [
+    "100072450454148"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS26"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS27",
+   "fbName": "Triệu Đạt",
+   "realName": "MOMO\nMB",
+   "fbUID": [],
+   "phone": "0471000340490",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS27"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS28",
+   "fbName": "Do Mai Anh",
+   "realName": "VIETCOMBANK",
+   "fbUID": [],
+   "phone": "0471000340490",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS28"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS29",
+   "fbName": "Trâu Đen Thiếu Muối",
+   "realName": "VIETCOMBANK",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS29"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS30",
+   "fbName": "Hà Uy",
+   "realName": "AGRIBANK",
+   "fbUID": [
+    "100093086080302"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS30"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS31",
+   "fbName": "Đông Thanh",
+   "realName": "VIETINBANK",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Thanh",
+     "bankNumber": "Huyền",
+     "name": "0834745168 momo Kiều Thị"
+    },
+    {
+     "bankName": "Thanh",
+     "bankNumber": "Nga",
+     "name": "103593076 vietcombank Huỳnh"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS31"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS32",
+   "fbName": "Linh Linh",
+   "realName": "Hà Tố Nhi",
+   "fbUID": [
+    "100094547225142"
+   ],
+   "phone": "0866594833",
+   "bank": [
+    {
+     "bankName": "Thanh",
+     "bankNumber": "Huyền",
+     "name": "0834745168 momo Kiều Thị"
+    },
+    {
+     "bankName": "Thanh",
+     "bankNumber": "Nga",
+     "name": "103593076 vietcombank Huỳnh"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS32"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS33",
+   "fbName": "Hngocc LanVyy",
+   "realName": "Huỳnh Ngọc Lan Vy",
+   "fbUID": [
+    "100081083048338"
+   ],
+   "phone": "0866594833",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS33"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS34",
+   "fbName": "Lily Moon Uwu",
+   "realName": "0866594833",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS34"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS35",
+   "fbName": "La Hon",
+   "realName": "Nguyen Duc Manh",
+   "fbUID": [
+    "100079586504213"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS35"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS36",
+   "fbName": "Akame Kaori",
+   "realName": "Mai Minh Phong",
+   "fbUID": [
+    "100094705634379"
+   ],
+   "phone": "0911766118",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS36"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS37",
+   "fbName": "Nguyễn Tường VY",
+   "realName": "0911766118",
+   "fbUID": [],
+   "phone": "040111132323",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS37"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS38",
+   "fbName": "Tân Phan",
+   "realName": "MB/MOMO",
+   "fbUID": [
+    "100085470010682"
+   ],
+   "phone": "0369552818",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS38"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS39",
+   "fbName": "PHAN VIET TAN",
+   "realName": "Ray Saki",
+   "fbUID": [],
+   "phone": "0325278712",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS39"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS40",
+   "fbName": "Hoàng Huyền Trang",
+   "realName": "Kuro",
+   "fbUID": [],
+   "phone": "0909750310",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS40"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS41",
+   "fbName": "0909750310",
+   "realName": "Nul Yk",
+   "fbUID": [
+    "100090908191973"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS41"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS42",
+   "fbName": "Nul Yk",
+   "realName": "Thế Mạnh",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS42"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS43",
+   "fbName": "Thế Mạnh",
+   "realName": "Đld Thy",
+   "fbUID": [
+    "100085024112939"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "16483421 ACB DO"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "0981392934 Momo DO"
+    },
+    {
+     "bankName": "TRUONG",
+     "bankNumber": "GIANG",
+     "name": "0366103735 momo BUI"
+    },
+    {
+     "bankName": "HOAI",
+     "bankNumber": "NAM",
+     "name": "16423481 ACB LE"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS43"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS44",
+   "fbName": "Đld Thy",
+   "realName": "Có Tiền Không Bạn",
+   "fbUID": [
+    "100092200459019"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "16483421 ACB DO"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "0981392934 Momo DO"
+    },
+    {
+     "bankName": "TRUONG",
+     "bankNumber": "GIANG",
+     "name": "0366103735 momo BUI"
+    },
+    {
+     "bankName": "HOAI",
+     "bankNumber": "NAM",
+     "name": "16423481 ACB LE"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS44"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS45",
+   "fbName": "Có Tiền Không Bạn",
+   "realName": "Đào Thế Mạnh",
+   "fbUID": [
+    "61553749570505"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "16483421 ACB DO"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "0981392934 Momo DO"
+    },
+    {
+     "bankName": "TRUONG",
+     "bankNumber": "GIANG",
+     "name": "0366103735 momo BUI"
+    },
+    {
+     "bankName": "HOAI",
+     "bankNumber": "NAM",
+     "name": "16423481 ACB LE"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS45"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS46",
+   "fbName": "Đào Thế Mạnh",
+   "realName": "LH Dương",
+   "fbUID": [],
+   "phone": "19038780566017",
+   "bank": [
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "16483421 ACB DO"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "DUYEN",
+     "name": "0981392934 Momo DO"
+    },
+    {
+     "bankName": "TRUONG",
+     "bankNumber": "GIANG",
+     "name": "0366103735 momo BUI"
+    },
+    {
+     "bankName": "HOAI",
+     "bankNumber": "NAM",
+     "name": "16423481 ACB LE"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS46"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS47",
+   "fbName": "LH Dương",
+   "realName": "16483421 ACB DO THI DUYEN\n0981392934 Momo DO THI DUYEN\n0366103735 momo BUI TRUONG GIANG\n16423481 ACB LE HOAI NAM",
+   "fbUID": [],
+   "phone": "19038780566017",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS47"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS48",
+   "fbName": "Gia Hân",
+   "realName": "TECHCOMBANK",
+   "fbUID": [
+    "100027524114772"
+   ],
+   "phone": "19038780566017",
+   "bank": [
+    {
+     "bankName": "Thị",
+     "bankNumber": "Lĩnh",
+     "name": "820921377129 mb bank Dương"
+    },
+    {
+     "bankName": "Thị",
+     "bankNumber": "Lĩnh",
+     "name": "0796917705 momo Dương"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS48"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS49",
+   "fbName": "Lu Jaa",
+   "realName": "820921377129 mb bank Dương Thị Lĩnh\n0796917705 momo Dương Thị Lĩnh",
+   "fbUID": [],
+   "phone": "81150363775432",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS49"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS50",
+   "fbName": "Thiết",
+   "realName": "Hodo Inazuma",
+   "fbUID": [],
+   "phone": "0978906706",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS50"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS51",
+   "fbName": "Hodo Inazuma",
+   "realName": "81150363775432",
+   "fbUID": [
+    "100090084258980"
+   ],
+   "phone": "0978906706",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS51"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS52",
+   "fbName": "Phạm Quỳnh Như(Lily)",
+   "realName": "0363788340",
+   "fbUID": [
+    "100069223286282"
+   ],
+   "phone": "1352214086",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS52"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS53",
+   "fbName": "Nhựtt Tiếnn",
+   "realName": "1352214086",
+   "fbUID": [
+    "100067837522575"
+   ],
+   "phone": "0392746085",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS53"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS54",
+   "fbName": "Đoàn Tiến Hải",
+   "realName": "0866930556",
+   "fbUID": [],
+   "phone": "0879906173",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS54"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS55",
+   "fbName": "Phạm Minh Đức",
+   "realName": "Lâm Dương Trạch",
+   "fbUID": [
+    "100052850323012"
+   ],
+   "phone": "0919928043",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS55"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS56",
+   "fbName": "Lâm Dương Trạch",
+   "realName": "0371000427947\n 0903846738",
+   "fbUID": [],
+   "phone": "0374343265",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS56"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS57",
+   "fbName": "Do Thi Hoang Oanh",
+   "realName": "0919928043",
+   "fbUID": [],
+   "phone": "0374343265",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS57"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS58",
+   "fbName": "Tờ-Uấn A-Nhờ  (Kin)",
+   "realName": "0374343265",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "0328618777 momo Hà"
+    },
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "04003195364 Vietinbank Hà"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS58"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS59",
+   "fbName": "Tram Tuan Anh",
+   "realName": "Blade Bunnie",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "0328618777 momo Hà"
+    },
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "04003195364 Vietinbank Hà"
+    },
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "3812287 ACB NGUYEN NGOC"
+    },
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "8007041151949 Viet Capital Bank NGUYEN NGOC"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS59"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS60",
+   "fbName": "Blade Bunnie",
+   "realName": "Lãng Khách",
+   "fbUID": [
+    "100082497087358"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "0328618777 momo Hà"
+    },
+    {
+     "bankName": "Anh",
+     "bankNumber": "Tuấn",
+     "name": "04003195364 Vietinbank Hà"
+    },
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "3812287 ACB NGUYEN NGOC"
+    },
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "8007041151949 Viet Capital Bank NGUYEN NGOC"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS60"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS61",
+   "fbName": "Lãng Khách",
+   "realName": "0328618777 momo Hà Anh Tuấn\n04003195364 Vietinbank Hà Anh Tuấn",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "3812287 ACB NGUYEN NGOC"
+    },
+    {
+     "bankName": "CHAU",
+     "bankNumber": "DUNG",
+     "name": "8007041151949 Viet Capital Bank NGUYEN NGOC"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS61"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS62",
+   "fbName": "Yuu Kawaii",
+   "realName": "Đinh Hy Dương",
+   "fbUID": [
+    "100074585765945"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS62"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS63",
+   "fbName": "Đinh Hy Dương",
+   "realName": "Dương Nhi Lê Ngọc",
+   "fbUID": [],
+   "phone": "0944252843",
+   "bank": [
+    {
+     "bankName": "SA",
+     "bankNumber": "KING",
+     "name": "9873333456789 mb bank NGUYỄN ĐOÀN"
+    },
+    {
+     "bankName": "DO",
+     "bankNumber": "NI",
+     "name": "0102004999999 mb bank TRAN THI"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS63"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS64",
+   "fbName": "Dương Nhi Lê Ngọc",
+   "realName": "Văn Nhật",
+   "fbUID": [
+    "100069351533895"
+   ],
+   "phone": "0944252843",
+   "bank": [
+    {
+     "bankName": "SA",
+     "bankNumber": "KING",
+     "name": "9873333456789 mb bank NGUYỄN ĐOÀN"
+    },
+    {
+     "bankName": "DO",
+     "bankNumber": "NI",
+     "name": "0102004999999 mb bank TRAN THI"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS64"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS65",
+   "fbName": "Văn Nhật",
+   "realName": "VCB",
+   "fbUID": [],
+   "phone": "0911575625",
+   "bank": [
+    {
+     "bankName": "SA",
+     "bankNumber": "KING",
+     "name": "9873333456789 mb bank NGUYỄN ĐOÀN"
+    },
+    {
+     "bankName": "DO",
+     "bankNumber": "NI",
+     "name": "0102004999999 mb bank TRAN THI"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS65"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS66",
+   "fbName": "Edd Naive",
+   "realName": "Quỳnhh Loann Mai Thị",
+   "fbUID": [],
+   "phone": "0471000340490",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS66"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS67",
+   "fbName": "Khương Trung",
+   "realName": "ACB",
+   "fbUID": [],
+   "phone": "0382766526",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS67"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS68",
+   "fbName": "Thân Quốc Khánh",
+   "realName": "0382766526",
+   "fbUID": [
+    "100070636706173"
+   ],
+   "phone": "109879948391",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS68"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS69",
+   "fbName": "Ngân Hà",
+   "realName": "109879948391",
+   "fbUID": [],
+   "phone": "0362910363",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS69"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS70",
+   "fbName": "Rwris Sknns",
+   "realName": "180419956789",
+   "fbUID": [
+    "100080289494915"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/sMJXGyibLXGmQ2xh/",
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS70"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS71",
+   "fbName": "Annie Hawl",
+   "realName": "https://www.facebook.com/share/p/sMJXGyibLXGmQ2xh/",
+   "fbUID": [
+    "100078229315223"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS71"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS72",
+   "fbName": "https://www.facebook.com/profile.php?id=100078229315223...",
+   "realName": "Sun Wy",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS72"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS73",
+   "fbName": "Sun Wy",
+   "realName": "Nguyễn Ngọc Như Ý",
+   "fbUID": [
+    "100079706749732"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS73"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS74",
+   "fbName": "Nguyễn Ngọc Như Ý",
+   "realName": "0397932578\n0354232594",
+   "fbUID": [
+    "61554142198990"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS74"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS75",
+   "fbName": "Akashiro Hana  (Bé Nu)",
+   "realName": "Kantou Seiryu",
+   "fbUID": [
+    "100069242525321"
+   ],
+   "phone": "060232614334",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS75"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS76",
+   "fbName": "Kantou Seiryu",
+   "realName": "Paypal",
+   "fbUID": [],
+   "phone": "0337934362",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS76"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS77",
+   "fbName": "Inosuke Có Waifu",
+   "realName": "060232614334",
+   "fbUID": [],
+   "phone": "0337934362",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS77"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS78",
+   "fbName": "Nguyễn Huy Hoàng",
+   "realName": "0337934362",
+   "fbUID": [
+    "100083850577843"
+   ],
+   "phone": "101879432470",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS78"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS79",
+   "fbName": "Aldosamsul (Gaswara Geezo)",
+   "realName": "+62 878-6068-0590\n+62 812-8717-7426",
+   "fbUID": [],
+   "phone": "0328954686",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS79"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS80",
+   "fbName": "Khả Hân",
+   "realName": "101879432470",
+   "fbUID": [
+    "100076362911622"
+   ],
+   "phone": "0328954686",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS80"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS81",
+   "fbName": "UynNhi Art (Uyên Nhi)",
+   "realName": "Tomeo Cute",
+   "fbUID": [
+    "100071989346327"
+   ],
+   "phone": "0328954686",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS81"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS82",
+   "fbName": "Xian Cheng",
+   "realName": "Nguyễn Thu Trang",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS82"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS83",
+   "fbName": "Nguyễn Thu Trang",
+   "realName": "Thục Linh",
+   "fbUID": [],
+   "phone": "0345609976",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS83"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS84",
+   "fbName": "Thục Linh",
+   "realName": "Dương Lê",
+   "fbUID": [],
+   "phone": "0345609976",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS84"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS85",
+   "fbName": "Dương Lê",
+   "realName": "Hà Thảo",
+   "fbUID": [
+    "100072649267257"
+   ],
+   "phone": "0345609976",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS85"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS86",
+   "fbName": "Hà Thảo",
+   "realName": "Ngô Gia Long",
+   "fbUID": [
+    "100078027932988"
+   ],
+   "phone": "0731000912690",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS86"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS87",
+   "fbName": "Ngô Gia Long",
+   "realName": "0345609976",
+   "fbUID": [],
+   "phone": "0731000912690",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS87"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS88",
+   "fbName": "Ngô Gia Long",
+   "realName": "Lê Việt Khánh Hưng",
+   "fbUID": [],
+   "phone": "1463615062003",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS88"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS89",
+   "fbName": "Lê Việt Khánh Hưng",
+   "realName": "VTB",
+   "fbUID": [],
+   "phone": "1463615062003",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS89"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS90",
+   "fbName": "Nguyen Van Chien",
+   "realName": "Nguyen Thu Thao",
+   "fbUID": [],
+   "phone": "0977451619",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS90"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS91",
+   "fbName": "Анастасия Иванов",
+   "realName": "MOMO/MB",
+   "fbUID": [
+    "100069511245835"
+   ],
+   "phone": "0977451619",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS91"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS92",
+   "fbName": "Phạm Tieu Băng",
+   "realName": "Vy Lê Khánh",
+   "fbUID": [
+    "61555733223566"
+   ],
+   "phone": "0061001186347",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS92"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS93",
+   "fbName": "Vy Lê Khánh",
+   "realName": "h***@gmail.com",
+   "fbUID": [
+    "61552336901806"
+   ],
+   "phone": "0061001186347",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS93"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS94",
+   "fbName": "Kanamoto Sayu",
+   "realName": "0061001186347",
+   "fbUID": [
+    "100086927687596"
+   ],
+   "phone": "106879774300",
+   "bank": [
+    {
+     "bankName": "My",
+     "bankNumber": "Duyen",
+     "name": "0982645214 TP bank Truong"
+    },
+    {
+     "bankName": "Van",
+     "bankNumber": "Nghia",
+     "name": "0982645214 momo Truong"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS94"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS95",
+   "fbName": "Lê Phạm Hồng Hạnh",
+   "realName": "0982645214 TP bank Truong My Duyen\n0982645214 momo Truong Van Nghia",
+   "fbUID": [],
+   "phone": "106879774300",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS95"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS96",
+   "fbName": "Phước Lâm",
+   "realName": "106879774300",
+   "fbUID": [],
+   "phone": "0978677354",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS96"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS97",
+   "fbName": "Hà  Tiên",
+   "realName": "Trương Mỹ Duyên",
+   "fbUID": [],
+   "phone": "0978677354",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS97"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS98",
+   "fbName": "Trương Mỹ Duyên",
+   "realName": "61550304864721\n100052594813586",
+   "fbUID": [
+    "61550304864721"
+   ],
+   "phone": "0978677354",
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS98"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS99",
+   "fbName": "Minh Nguyen Hoang",
+   "realName": "Nguyễn Huy Toàn",
+   "fbUID": [
+    "100080049564527"
+   ],
+   "phone": "0889197326",
+   "bank": [
+    {
+     "bankName": "Le",
+     "bankNumber": "Hoang",
+     "name": "0853389117 Momo/mb bank"
+    },
+    {
+     "bankName": "THANH",
+     "bankNumber": "DAT",
+     "name": "0962818360 Vietinbank/momo DAO"
+    },
+    {
+     "bankName": "Thi",
+     "bankNumber": "Hien",
+     "name": "0352312830 momo Nguyen"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "HIEN",
+     "name": "1042422421 VCB NGUYEN"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "HIEN",
+     "name": "0339314624 MB bank/momo NGUYEN"
+    },
+    {
+     "bankName": "Trong",
+     "bankNumber": "Dung",
+     "name": "0962818360 Mb bank Chu"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS99"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS100",
+   "fbName": "Nguyễn Huy Toàn",
+   "realName": "Đào Thành Đạt\n/Hie(tarot)\n/Nguyễn Tử Vân/Yang Lukie/\nHiền(Fanny",
+   "fbUID": [],
+   "phone": "0889197326",
+   "bank": [
+    {
+     "bankName": "Le",
+     "bankNumber": "Hoang",
+     "name": "0853389117 Momo/mb bank"
+    },
+    {
+     "bankName": "THANH",
+     "bankNumber": "DAT",
+     "name": "0962818360 Vietinbank/momo DAO"
+    },
+    {
+     "bankName": "Thi",
+     "bankNumber": "Hien",
+     "name": "0352312830 momo Nguyen"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "HIEN",
+     "name": "1042422421 VCB NGUYEN"
+    },
+    {
+     "bankName": "THI",
+     "bankNumber": "HIEN",
+     "name": "0339314624 MB bank/momo NGUYEN"
+    },
+    {
+     "bankName": "Trong",
+     "bankNumber": "Dung",
+     "name": "0962818360 Mb bank Chu"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "legacy_published",
+   "reportIds": [
+    "SCS100"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  }
+ ]
+}

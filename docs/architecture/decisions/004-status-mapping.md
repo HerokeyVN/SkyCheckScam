@@ -1,0 +1,6 @@
+# ADR 004 - Legacy status mapping: legacy_published, category scam only
+Skill used: Senior Architect, path ~/workspace/custom-skills/senior_architect/SKILL.md.
+Context: The legacy site labelled all 482 entries with a hardcoded stat "Confirmed Scammers" (index.html, element statConfirmedScammers) but the underlying JSON carries no moderation state, no dates and no evidence fields. The new taxonomy adds categories unauthorized_linking and account_compromise and moderation states pending, under_review, evidence_reviewed, disputed, retracted and archived.
+Decision: Every migrated record gets category scam only and status legacy_published, defined as: this entry was published on the legacy site and has not been re-reviewed under the new process. No record is marked evidence_reviewed, no event date is synthesized (eventDate is null everywhere), and the two new categories start empty.
+Rationale: Marking legacy entries as newly verified would fabricate a moderation history that does not exist. An honest neutral status preserves the data while telling users exactly how much process stands behind it.
+Trade-offs: Filters for the new categories and for evidence_reviewed return zero results until genuinely reviewed reports are published. That emptiness is correct behavior, not a bug.

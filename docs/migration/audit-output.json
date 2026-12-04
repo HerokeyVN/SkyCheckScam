@@ -1,0 +1,413 @@
+{
+ "source": "/home/hatch/workspace/skycheckscam-v2/original",
+ "repairs": [
+  {
+   "file": "legit.json",
+   "note": "Inserted missing commas between string array items; original JSON.parse failed: Expected ',' or ']' after array element in JSON at position 3591 (line 137 column 17)"
+  }
+ ],
+ "chunks": [
+  {
+   "file": "scammers_1_100.json",
+   "declared": 100,
+   "actual": 100,
+   "startId": "SCS1",
+   "endId": "SCS100",
+   "reconciles": true
+  },
+  {
+   "file": "scammers_101_200.json",
+   "declared": 100,
+   "actual": 100,
+   "startId": "SCS101",
+   "endId": "SCS200",
+   "reconciles": true
+  },
+  {
+   "file": "scammers_201_300.json",
+   "declared": 100,
+   "actual": 100,
+   "startId": "SCS201",
+   "endId": "SCS300",
+   "reconciles": true
+  },
+  {
+   "file": "scammers_301_400.json",
+   "declared": 100,
+   "actual": 100,
+   "startId": "SCS301",
+   "endId": "SCS400",
+   "reconciles": true
+  },
+  {
+   "file": "scammers_401_482.json",
+   "declared": 82,
+   "actual": 82,
+   "startId": "SCS401",
+   "endId": "SCS482",
+   "reconciles": true
+  }
+ ],
+ "totalProfiles": 482,
+ "uniqueIds": 482,
+ "duplicateIds": [],
+ "fieldPresence": {
+  "fbName": 481,
+  "realName": 447,
+  "phone": 191,
+  "fbUID": 271,
+  "bank": 92,
+  "linkWarn": 103,
+  "mailMasked": 7
+ },
+ "emptyCounts": {
+  "fbName": 1,
+  "realName": 35,
+  "phone": 291,
+  "fbUID": 211,
+  "bank": 390,
+  "linkWarn": 379,
+  "mailMasked": 475
+ },
+ "duplicateValues": {
+  "phone": [
+   {
+    "value": "35089497",
+    "count": 3
+   },
+   {
+    "value": "942616192",
+    "count": 2
+   },
+   {
+    "value": "1024302695",
+    "count": 3
+   },
+   {
+    "value": "0175104567010164",
+    "count": 2
+   },
+   {
+    "value": "0901684864",
+    "count": 2
+   },
+   {
+    "value": "0865812543",
+    "count": 2
+   },
+   {
+    "value": "0471000340490",
+    "count": 3
+   },
+   {
+    "value": "0866594833",
+    "count": 2
+   },
+   {
+    "value": "19038780566017",
+    "count": 3
+   },
+   {
+    "value": "0978906706",
+    "count": 2
+   },
+   {
+    "value": "0374343265",
+    "count": 2
+   },
+   {
+    "value": "0944252843",
+    "count": 2
+   },
+   {
+    "value": "0337934362",
+    "count": 2
+   },
+   {
+    "value": "0328954686",
+    "count": 3
+   },
+   {
+    "value": "0345609976",
+    "count": 3
+   },
+   {
+    "value": "0731000912690",
+    "count": 2
+   },
+   {
+    "value": "1463615062003",
+    "count": 2
+   },
+   {
+    "value": "0977451619",
+    "count": 2
+   },
+   {
+    "value": "0061001186347",
+    "count": 2
+   },
+   {
+    "value": "106879774300",
+    "count": 2
+   },
+   {
+    "value": "0978677354",
+    "count": 3
+   },
+   {
+    "value": "0889197326",
+    "count": 2
+   },
+   {
+    "value": "0329293110",
+    "count": 2
+   },
+   {
+    "value": "0333239662",
+    "count": 3
+   },
+   {
+    "value": "0934524122",
+    "count": 2
+   },
+   {
+    "value": "0768923698",
+    "count": 3
+   },
+   {
+    "value": "0394929547",
+    "count": 2
+   },
+   {
+    "value": "0859783390",
+    "count": 2
+   },
+   {
+    "value": "0866485517",
+    "count": 3
+   },
+   {
+    "value": "103871724390",
+    "count": 3
+   },
+   {
+    "value": "99868688886868",
+    "count": 4
+   },
+   {
+    "value": "0459292559999",
+    "count": 3
+   },
+   {
+    "value": "0346135269",
+    "count": 2
+   },
+   {
+    "value": "19071580877015",
+    "count": 2
+   },
+   {
+    "value": "0523070058",
+    "count": 3
+   },
+   {
+    "value": "56110001339751",
+    "count": 2
+   },
+   {
+    "value": "8872550659",
+    "count": 3
+   },
+   {
+    "value": "0362760238",
+    "count": 2
+   },
+   {
+    "value": "22011112008",
+    "count": 3
+   },
+   {
+    "value": "0898346883",
+    "count": 3
+   },
+   {
+    "value": "070130540617",
+    "count": 2
+   },
+   {
+    "value": "0352968811",
+    "count": 3
+   },
+   {
+    "value": "03366778899",
+    "count": 2
+   },
+   {
+    "value": "104867196451",
+    "count": 2
+   },
+   {
+    "value": "0866887208",
+    "count": 4
+   },
+   {
+    "value": "0814389399",
+    "count": 3
+   },
+   {
+    "value": "0327268743",
+    "count": 4
+   },
+   {
+    "value": "7411205228064",
+    "count": 3
+   },
+   {
+    "value": "0338763886",
+    "count": 3
+   },
+   {
+    "value": "0792313477",
+    "count": 2
+   },
+   {
+    "value": "0825475878",
+    "count": 4
+   },
+   {
+    "value": "0792340581",
+    "count": 4
+   },
+   {
+    "value": "0384933039",
+    "count": 2
+   },
+   {
+    "value": "0389045636",
+    "count": 3
+   },
+   {
+    "value": "0327413652",
+    "count": 2
+   },
+   {
+    "value": "04622025112022",
+    "count": 2
+   },
+   {
+    "value": "0909910467",
+    "count": 2
+   },
+   {
+    "value": "0982946480",
+    "count": 5
+   },
+   {
+    "value": "0982584264",
+    "count": 3
+   }
+  ],
+  "fbUID": [
+   {
+    "value": "100090908191973",
+    "count": 2
+   },
+   {
+    "value": "100089482457066",
+    "count": 2
+   },
+   {
+    "value": "100016830524037",
+    "count": 2
+   },
+   {
+    "value": "100079586504213",
+    "count": 2
+   },
+   {
+    "value": "100094705634379",
+    "count": 2
+   },
+   {
+    "value": "100092200459019",
+    "count": 2
+   },
+   {
+    "value": "100082497087358",
+    "count": 2
+   },
+   {
+    "value": "100071989346327",
+    "count": 2
+   },
+   {
+    "value": "100077432120688",
+    "count": 2
+   },
+   {
+    "value": "100057477453484",
+    "count": 2
+   },
+   {
+    "value": "61557639897212",
+    "count": 2
+   },
+   {
+    "value": "61551476216644",
+    "count": 2
+   },
+   {
+    "value": "61551354356270",
+    "count": 2
+   },
+   {
+    "value": "100091890172902",
+    "count": 2
+   },
+   {
+    "value": "61566868891947",
+    "count": 2
+   },
+   {
+    "value": "100063389212400",
+    "count": 2
+   },
+   {
+    "value": "100068356295195",
+    "count": 2
+   },
+   {
+    "value": "100072438080190",
+    "count": 2
+   },
+   {
+    "value": "100080362542886",
+    "count": 2
+   },
+   {
+    "value": "100004060012321",
+    "count": 2
+   }
+  ]
+ },
+ "legitCount": 33,
+ "legitParse": "ok",
+ "emailsMasked": 7,
+ "notes": [
+  "All legacy records map to category scam only. Status is legacy_published for every record: published on the legacy site, not newly verified.",
+  "No event dates exist in legacy data, so eventDate is null for all records. No dates were fabricated.",
+  "method was present as an object on 425 records in source but vi_VN/en_US were empty on every record checked, so method is null in the public export.",
+  "Full emails never enter the public export: mail is exported only as mailMasked, masked inside this script at export time.",
+  "Emails were also found embedded inside fbName and realName values in legacy data, so masking is applied to every exported string field, not only the mail field."
+ ],
+ "legitDuplicateFbUID": [
+  {
+   "fbUID": "100013473586124",
+   "ids": [
+    "LG10",
+    "LG11"
+   ]
+  }
+ ]
+}

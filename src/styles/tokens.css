@@ -1,0 +1,162 @@
+/* SkyCheckScam design system v3 - mobile-first, light glass over the Sky artwork.
+   Layers: background photo (recognizable) -> delicate glass chrome (header, sidebar,
+   search, nav) -> near-opaque card interiors for dense, readable content. */
+:root{
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif;
+  /* spacing scale */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  /* type scale */
+  --fs-display: clamp(1.8rem, 5vw, 2.45rem); --lh-display: 1.15;
+  --fs-h1: clamp(1.45rem, 3.4vw, 1.9rem); --lh-h1: 1.22;
+  --fs-h2: 1.18rem; --lh-h2: 1.35;
+  --fs-body: 1rem; --lh-body: 1.55;
+  --fs-small: .875rem; --lh-small: 1.45;
+  --fs-caption: .78rem; --lh-caption: 1.4;
+  /* radii */
+  --r-sm: 12px; --r-md: 16px; --r-lg: 18px; --radius: 16px; --r-pill: 999px;
+  /* layout */
+  --sidebar-w: 232px; --content-max: 1160px; --read-max: 860px;
+  --header-h: 60px; --bottomnav-h: 62px; --safe-b: env(safe-area-inset-bottom, 0px);
+  /* accent - soft sky blue with a lavender lean */
+  --accent: #4668c2; --accent-strong: #35549f; --accent-soft: rgba(91,127,212,.14);
+  --accent-2: #8ea6e8;
+  --danger: #b3374a; --warn: #9a6a14; --ok: #177a55;
+  --focus: #35549f;
+  --shadow-soft: 0 10px 30px rgba(10,18,38,.16);
+  --shadow-card: 0 2px 10px rgba(10,18,38,.08), 0 12px 28px rgba(10,18,38,.07);
+  --ease: 180ms ease;
+  /* motion tokens - mirrored in src/animations/tokens.ts for motion-v */
+  --dur-instant: .11s; --dur-fast: .16s; --dur-normal: .21s; --dur-slow: .29s;
+  --ease-out: cubic-bezier(.22,.61,.21,1);
+}
+html[data-theme="light"]{
+  --glass-bg: rgba(238,242,250,.66); --glass-bg-strong: rgba(240,244,251,.87);
+  --glass-border: rgba(22,33,58,.09);
+  --card-bg: rgba(247,249,253,.95); --surface: var(--card-bg); --surface-solid: #fbfcfe;
+  --text: #16213a; --muted: #43536e;
+  --backdrop-tint: rgba(232,238,249,.36);
+  --bg-filter: saturate(.78) brightness(1.05);
+  --hover: rgba(22,40,90,.06); --selected: rgba(91,127,212,.16);
+  --input-bg: rgba(252,253,255,.96);
+  --halo: 0 1px 10px rgba(243,246,252,.45), 0 1px 2px rgba(243,246,252,.5);
+  --cat-scam-bg: rgba(214,69,96,.10); --cat-scam-text: #a12c42;
+  --cat-link-bg: rgba(217,164,32,.14); --cat-link-text: #7d5a0e;
+  --cat-hack-bg: rgba(124,93,214,.12); --cat-hack-text: #5b439e;
+  --status-text: #44536f;
+  color-scheme: light;
+}
+html[data-theme="dark"]{
+  --accent: #5f80d6; --accent-strong: #a9bdf2; --accent-soft: rgba(122,152,232,.18);
+  --danger: #e08a97; --warn: #dcb26a; --ok: #5cc79d; --focus: #a9bdf2;
+  --glass-bg: rgba(13,18,32,.48); --glass-bg-strong: rgba(13,18,32,.68);
+  --glass-border: rgba(255,255,255,.13);
+  --card-bg: rgba(16,22,38,.92); --surface: var(--card-bg); --surface-solid: #10182c;
+  --text: #eef1f8; --muted: #b3bdd2;
+  --backdrop-tint: rgba(5,8,16,.34);
+  --bg-filter: none;
+  --hover: rgba(255,255,255,.07); --selected: rgba(122,152,232,.22);
+  --input-bg: rgba(10,14,24,.78);
+  --halo: 0 1px 14px rgba(4,6,12,.6), 0 1px 3px rgba(4,6,12,.7);
+  --cat-scam-bg: rgba(224,110,132,.16); --cat-scam-text: #f0a3b0;
+  --cat-link-bg: rgba(220,178,106,.16); --cat-link-text: #e6c887;
+  --cat-hack-bg: rgba(158,132,232,.18); --cat-hack-text: #c3b1f5;
+  --status-text: #aeb9cf;
+  --report-card-bg: rgba(22,29,47,.74); --report-card-bg-solid: rgba(21,28,45,.95);
+  --report-card-border: rgba(220,230,255,.14); --report-card-blur: 12px;
+  --shadow-soft: 0 10px 30px rgba(0,0,0,.38);
+  --shadow-card: 0 2px 10px rgba(0,0,0,.3), 0 12px 28px rgba(0,0,0,.28);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--text); min-height:100vh;
+  font-size:var(--fs-body); line-height:var(--lh-body);
+  background-color:#232f47;
+}
+/* artwork layer: the Sky image sits on body::before so each theme can treat it
+   (light mode desaturates and lifts it slightly); body::after is the theme wash
+   that calms saturated regions without hiding the artwork */
+body::before{content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url('/assets/images/bg4.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat;
+  filter:var(--bg-filter)}
+body::after{content:""; position:fixed; inset:0; background:var(--backdrop-tint); pointer-events:none; z-index:0}
+#app{position:relative; z-index:1}
+h1{font-size:var(--fs-h1); line-height:var(--lh-h1); letter-spacing:-.015em; margin:0 0 var(--sp-3)}
+h2{font-size:var(--fs-h2); line-height:var(--lh-h2); margin:0 0 var(--sp-2)}
+p{margin:0 0 var(--sp-3)}
+a{color:var(--accent-strong)}
+a,button,input,select,textarea{transition:background-color var(--ease), border-color var(--ease), color var(--ease), box-shadow var(--ease), transform var(--dur-instant) var(--ease-out)}
+.btn:active{transform:scale(.98)}
+/* route change: calm fade + 6px rise, never a slide show */
+.page-enter-active,.page-leave-active{transition:opacity var(--dur-normal) var(--ease-out), transform var(--dur-normal) var(--ease-out)}
+.page-enter-from{opacity:0;transform:translateY(6px)}
+.page-leave-to{opacity:0;transform:translateY(-4px)}
+/* one-shot appearance for dynamically revealed blocks (check results, notes) */
+@keyframes pop-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pop-in{animation:pop-in var(--dur-normal) var(--ease-out)}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+/* report cards: quiet lift on real pointers only; press feedback stays subtle */
+.report-card{transition:transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, background-color var(--dur-normal) ease, box-shadow var(--dur-fast) ease}
+@media (hover:hover) and (pointer:fine){
+  .report-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb, var(--accent) 32%, var(--glass-border))}
+}
+:focus{outline:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--focus); outline-offset:2px; border-radius:6px;
+}
+/* surfaces */
+.glass{background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:var(--r-md);
+  backdrop-filter:blur(13px) saturate(112%); -webkit-backdrop-filter:blur(13px) saturate(112%); box-shadow:var(--shadow-soft)}
+.surface{background:var(--card-bg); border:1px solid var(--glass-border); border-radius:var(--r-md); box-shadow:var(--shadow-card)}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .glass{background:var(--glass-bg-strong)}
+  html[data-theme="dark"] .report-card{background:var(--report-card-bg-solid)}
+}
+/* soft dark glass for report cards: artwork shows through subtly, text stays on a calm navy */
+html[data-theme="dark"] .report-card{
+  background:var(--report-card-bg); border-color:var(--report-card-border);
+  backdrop-filter:blur(var(--report-card-blur)) saturate(125%); -webkit-backdrop-filter:blur(var(--report-card-blur)) saturate(125%);
+  box-shadow:0 8px 28px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.07);
+}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:44px;padding:.55rem 1rem;
+  border-radius:var(--r-sm);border:1px solid var(--glass-border);background:var(--card-bg);color:var(--text);
+  cursor:pointer;font-size:.95rem;font-family:inherit;text-decoration:none}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent;font-weight:600}
+.btn.primary:hover{background:var(--accent-strong);color:#fff}
+html[data-theme="dark"] .btn.primary:hover{color:#0d1322}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn .icon{flex:0 0 auto}
+.input{width:100%;min-height:44px;padding:.6rem .85rem;border-radius:var(--r-sm);border:1px solid var(--glass-border);
+  background:var(--input-bg);color:var(--text);font-size:1rem;font-family:inherit}
+.input::placeholder{color:var(--muted)}
+textarea.input{min-height:96px} select.input{appearance:auto}
+/* chips and badges - category is a soft tint, status is a neutral outline; never a solid loud pill */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:.18rem .6rem;border-radius:var(--r-pill);
+  font-size:var(--fs-caption);line-height:var(--lh-caption);border:1px solid var(--glass-border);background:var(--hover);color:var(--muted);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:.22rem .65rem;border-radius:var(--r-pill);
+  font-size:var(--fs-caption);font-weight:600;line-height:var(--lh-caption);white-space:nowrap}
+.badge .icon{width:13px;height:13px}
+.badge.cat-scam{background:var(--cat-scam-bg);color:var(--cat-scam-text)}
+.badge.cat-unauthorized_linking{background:var(--cat-link-bg);color:var(--cat-link-text)}
+.badge.cat-account_compromise{background:var(--cat-hack-bg);color:var(--cat-hack-text)}
+.badge.status{background:transparent;border:1px dashed color-mix(in srgb, var(--status-text) 45%, transparent);color:var(--status-text);font-weight:500}
+.muted{color:var(--muted)} .card{padding:var(--sp-4)}
+.icon{flex:0 0 auto}
+/* page scaffolding shared by all views */
+.page-title{font-size:var(--fs-h1);line-height:var(--lh-h1);letter-spacing:-.015em;text-shadow:var(--halo)}
+.page-intro{color:var(--muted);text-shadow:var(--halo);max-width:62ch}
+.on-bg{text-shadow:var(--halo)}
+/* responsive card grid: 1 col, 2 from 700px, 3 from 1200px */
+.grid{display:grid;gap:var(--sp-4)}
+.cards-grid{display:grid;gap:var(--sp-4);grid-template-columns:1fr}
+@media (min-width:700px){ .cards-grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1200px){ .cards-grid{grid-template-columns:repeat(3,1fr)} }
+.no-scrollbar{scrollbar-width:none} .no-scrollbar::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important; scroll-behavior:auto !important} }
+@media (prefers-reduced-transparency: reduce){
+  .glass{background:var(--card-bg); backdrop-filter:none; -webkit-backdrop-filter:none}
+  html[data-theme="dark"] .report-card{background:var(--report-card-bg-solid); backdrop-filter:none; -webkit-backdrop-filter:none}
+}

@@ -1,0 +1,6 @@
+# ADR 002 - Deterministic static data pipeline with build-time redaction
+Skill used: Senior Architect, path ~/workspace/custom-skills/senior_architect/SKILL.md.
+Context: Legacy data is 5 JSON chunks with 482 records plus a separate legit list. The legacy site fetched chunks from raw.githubusercontent.com at runtime and rendered full emails. There is no backend and no budget for one (modular monolith thinking applied client-side: one static dataset, clear boundaries).
+Decision: A deterministic Node script, scripts/migrate-data.mjs, reads the untouched original data, validates counts and IDs, applies a public-field allowlist, masks every email in every exported string field at export time, and writes public/data/manifest.json, public/data/stats.json, public/data/profiles/index-*.json (100 per chunk) and public/data/legit.json, plus an audit report at docs/migration/audit-output.json.
+Rationale: Redaction that only hides values in the UI still ships the raw values in JSON. Masking at export time means full emails never exist in the built site. The script fails loudly in its console summary when counts do not reconcile.
+Trade-offs: Republishing requires re-running the script after moderation. That manual step is intentional: no unreviewed row is ever auto-published.

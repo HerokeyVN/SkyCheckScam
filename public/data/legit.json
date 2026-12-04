@@ -1,0 +1,556 @@
+{
+ "data": [
+  {
+   "id": "LG1",
+   "fbName": "Tú Yên",
+   "fbUID": [
+    "100011008661801",
+    "neyu.t2310"
+   ],
+   "bank": [
+    {
+     "bankName": "TECHCOMBANK",
+     "bankNumber": "*******747",
+     "name": "DO THI THANH TUYEN"
+    },
+    {
+     "bankName": "Paypal",
+     "bankNumber": "****.***@gmail.com",
+     "name": "DO THI THANH TUYEN"
+    }
+   ],
+   "service": [
+    "Midman",
+    "Seller",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG2",
+   "fbName": "Hạ Viễn",
+   "fbUID": [
+    "100009086756995",
+    "dnkwww"
+   ],
+   "bank": [],
+   "service": [
+    "Midman",
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG3",
+   "fbName": "Lê Tuấn Minh",
+   "fbUID": [
+    "100007225990536",
+    "Leizee251"
+   ],
+   "bank": [],
+   "service": [
+    "Sheet music seller"
+   ]
+  },
+  {
+   "id": "LG4",
+   "fbName": "Huỳnh Phước",
+   "fbUID": [
+    "100017643735829",
+    "phuocnobu",
+    "huynh.phuoc.124330"
+   ],
+   "bank": [],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG5",
+   "fbName": "Minh Anh",
+   "fbUID": [
+    "100085425849260",
+    "lim.bo05"
+   ],
+   "bank": [],
+   "service": [
+    "Seller",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG6",
+   "fbName": "Sạp nhà Bee",
+   "fbUID": [
+    "61563478438166"
+   ],
+   "bank": [
+    {
+     "bankName": "Vietinbank",
+     "bankNumber": "100882764942",
+     "name": "LE THI TRA MI"
+    }
+   ],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG7",
+   "fbName": "Duật Gems / Trần Duật",
+   "fbUID": [
+    "100023158430758",
+    "duattran966",
+    "100064102112535",
+    "duatgems"
+   ],
+   "bank": [],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG8",
+   "fbName": "Thanh Trần Kim",
+   "fbUID": [
+    "100073985830783",
+    "gianthuongsky"
+   ],
+   "bank": [],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG10",
+   "fbName": "Minh Tú",
+   "fbUID": [
+    "100013473586124",
+    "nhokvip0169"
+   ],
+   "bank": [
+    {
+     "bankName": "CIMB",
+     "bankNumber": "00336500748593",
+     "name": "TRAN PHAM MINH TU"
+    },
+    {
+     "bankName": "Paypal",
+     "bankNumber": "@nhok0169",
+     "name": "Trần Phạm Tú"
+    }
+   ],
+   "service": [
+    "Libfun key seller",
+    "Heart Seller",
+    "timsieunhanh.com"
+   ]
+  },
+  {
+   "id": "LG11",
+   "fbName": "KChip",
+   "fbUID": [
+    "100013473586124"
+   ],
+   "bank": [],
+   "service": [
+    "Sheet music seller"
+   ]
+  },
+  {
+   "id": "LG12",
+   "fbName": "Neit Tnii",
+   "fbUID": [
+    "61563772301467",
+    "tni304"
+   ],
+   "bank": [],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG13",
+   "fbName": "Camellia Cam",
+   "fbUID": [
+    "100077685060606",
+    "nouuu13"
+   ],
+   "bank": [
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "**********4017",
+     "name": "TRAN TUE MINH"
+    }
+   ],
+   "service": [
+    "Seller",
+    "Midman",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG14",
+   "fbName": "Eric Edwards (Hayun)",
+   "fbUID": [
+    "61553719517024",
+    "nwk.hayun.louis"
+   ],
+   "bank": [],
+   "service": [
+    "Account service"
+   ]
+  },
+  {
+   "id": "LG15",
+   "fbName": "Aki",
+   "fbUID": [
+    "61555655652609",
+    "aqui.288490"
+   ],
+   "bank": [],
+   "service": [
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG16",
+   "fbName": "Ngoc Anh/Hanh",
+   "fbUID": [
+    "100012981910539",
+    "dwn.hanh",
+    "61572394531955",
+    "hanh1952"
+   ],
+   "bank": [],
+   "service": [
+    "Midman",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG17",
+   "fbName": "Mú Mú",
+   "fbUID": [
+    "100032269396636"
+   ],
+   "bank": [],
+   "service": [
+    "Seller",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG18",
+   "fbName": "Ling Đan",
+   "fbUID": [
+    "61577647322666"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0356501700",
+     "name": "nguyen ha linh dan"
+    }
+   ],
+   "service": [
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG19",
+   "fbName": "Sạp Tim Candy",
+   "fbUID": [
+    "61573780342660",
+    "blood.moon.sky"
+   ],
+   "bank": [
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "80488888888",
+     "name": "Ly Minh Hoan"
+    }
+   ],
+   "service": [
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG20",
+   "fbName": "shop tim icream",
+   "fbUID": [
+    "61586982883595"
+   ],
+   "bank": [
+    {
+     "bankName": "Vietcombank",
+     "bankNumber": "1038293787",
+     "name": "Nguyen Trong Minh"
+    }
+   ],
+   "service": [
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG21",
+   "fbName": "Lưu Ngọc Phương",
+   "fbUID": [
+    "100027989918359",
+    "lnphuong.05"
+   ],
+   "bank": [
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "9820012005",
+     "name": "Lưu Ngọc Phương"
+    }
+   ],
+   "service": [
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG22",
+   "fbName": "Linh Không Biết",
+   "fbUID": [
+    "100073983587692",
+    "Jessgiauten"
+   ],
+   "bank": [
+    {
+     "bankName": "Momo",
+     "bankNumber": "*******744",
+     "name": "Trần Ngọc Linh"
+    }
+   ],
+   "service": [
+    "Seller",
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG23",
+   "fbName": "Moth Jea",
+   "fbUID": [
+    "100057112610337",
+    "yami.knguyn"
+   ],
+   "bank": [
+    {
+     "bankName": "Vietcombank",
+     "bankNumber": "*******269",
+     "name": "HUYNH THI KIM NGUYEN"
+    }
+   ],
+   "service": [
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG24",
+   "fbName": "Hoàng Long",
+   "fbUID": [
+    "100009454544509",
+    "longs.cunss"
+   ],
+   "bank": [
+    {
+     "bankName": "VP Bank",
+     "bankNumber": "0347384976",
+     "name": "HOANG NHAT LONG"
+    }
+   ],
+   "service": [
+    "Seller",
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG25",
+   "fbName": "Xiena Xeina",
+   "fbUID": [
+    "100080635606356",
+    "xiienaxi"
+   ],
+   "bank": [],
+   "service": [
+    "Seller",
+    "Heart Seller",
+    "Seller Account",
+    "Account service"
+   ]
+  },
+  {
+   "id": "LG26",
+   "fbName": "Na Na",
+   "fbUID": [
+    "100045622486281",
+    "nanafyuo"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0789577932",
+     "name": "TRAN LY THU NGAN"
+    },
+    {
+     "bankName": "Momo",
+     "bankNumber": "0789577932",
+     "name": "TRAN LY THU NGAN"
+    }
+   ],
+   "service": [
+    "Midman",
+    "Seller",
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG27",
+   "fbName": "Ning Zhou",
+   "fbUID": [
+    "100003361309516"
+   ],
+   "bank": [],
+   "service": [
+    "Midman",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG28",
+   "fbName": "Muh Risnul Ihkwan",
+   "fbUID": [
+    "100018664309441",
+    "muh.r.ihkwan.7"
+   ],
+   "bank": [],
+   "service": [
+    "Midman",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG29",
+   "fbName": "Trần Ngọc Phong",
+   "fbUID": [
+    "100047407512863",
+    "ngocphong.tran.547"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0975597260",
+     "name": "LE QUYNH ANH"
+    },
+    {
+     "bankName": "Momo",
+     "bankNumber": "0975597260",
+     "name": "LE QUYNH ANH"
+    },
+    {
+     "bankName": "VCB",
+     "bankNumber": "1031580060",
+     "name": "LE QUYNH ANH"
+    }
+   ],
+   "service": [
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG30",
+   "fbName": "Phương Uyên",
+   "fbUID": [
+    "100013334165976",
+    "kami.hoshi.9"
+   ],
+   "bank": [
+    {
+     "bankName": "Vietcombank",
+     "bankNumber": "1031720374",
+     "name": "NGUYEN BACH PHUONG UYEN"
+    },
+    {
+     "bankName": "Momo",
+     "bankNumber": "*******457",
+     "name": "NGUYEN BACH PHUONG UYEN"
+    }
+   ],
+   "service": [
+    "Midman"
+   ]
+  },
+  {
+   "id": "LG31",
+   "fbName": "Ka Rodrigues",
+   "fbUID": [
+    "100044280335934",
+    "Ka.rodrigueszz"
+   ],
+   "bank": [],
+   "service": [
+    "Seller",
+    "Seller Account"
+   ]
+  },
+  {
+   "id": "LG32",
+   "fbName": "Nguyễn Vân Khánh",
+   "fbUID": [
+    "100075793698153",
+    "nguyen.van.khanh.322298"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0915470050",
+     "name": "NGUYEN VAN KHANH"
+    },
+    {
+     "bankName": "Momo",
+     "bankNumber": "0915470050",
+     "name": "Nguyễn Vân Khánh"
+    }
+   ],
+   "service": [
+    "Seller"
+   ]
+  },
+  {
+   "id": "LG33",
+   "fbName": "Sạp Lumora",
+   "fbUID": [
+    "100087153199605",
+    "SapLumora"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0927939897",
+     "name": "NGUYEN THU TRANG"
+    }
+   ],
+   "service": [
+    "Heart Seller"
+   ]
+  },
+  {
+   "id": "LG34",
+   "fbName": "Thiên Thư",
+   "fbUID": [
+    "61550497514386",
+    "inorious"
+   ],
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0767420906",
+     "name": "NGUYEN VU THIEN THU"
+    }
+   ],
+   "service": [
+    "Account service"
+   ]
+  }
+ ]
+}

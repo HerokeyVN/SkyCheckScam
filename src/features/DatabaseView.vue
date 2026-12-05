@@ -20,7 +20,6 @@ const filtersOpen = ref(false)
 const savedView = localStorage.getItem('scs-db-view')
 const view = ref<'list' | 'cards'>(savedView === 'list' || savedView === 'cards' ? savedView : (window.innerWidth <= 860 ? 'cards' : 'list'))
 function setView(v: 'list' | 'cards') { view.value = v; localStorage.setItem('scs-db-view', v) }
-const hasLegacy = computed(() => result.value.items.some(p => p.status === 'legacy_published'))
 const chipRowEl = ref<HTMLElement | null>(null)
 const tabPillStyle = ref<Record<string, string>>({ opacity: '0' })
 const tabPillReady = ref(false)
@@ -106,7 +105,6 @@ function reset() { category.value = 'all'; status.value = 'all'; query.value = '
   <p v-if="error" class="surface card state">{{ t('common.error') }} <button class="btn" @click="load">{{ t('common.retry') }}</button></p>
   <template v-if="data">
     <p ref="resultsTop" class="muted count on-bg">{{ result.total }} {{ t('db.results') }}</p>
-    <p v-if="hasLegacy" class="legacy-note on-bg"><Icon name="shield" :size="14" /> {{ t('db.legacyNote') }}</p>
     <div v-if="view === 'cards'" class="cards-grid"><Reveal v-for="(p, i) in result.items" :key="p.id" :index="i"><ProfileCard :profile="p" /></Reveal></div>
     <div v-else class="result-list"><Reveal v-for="(p, i) in result.items" :key="p.id" :index="i"><ProfileRow :profile="p" /></Reveal></div>
     <p v-if="!result.items.length" class="surface card state empty-state"><Icon name="database" :size="28" weight="duotone" /><span>{{ t('db.empty') }}</span></p>
@@ -144,8 +142,6 @@ function reset() { category.value = 'all'; status.value = 'all'; query.value = '
   border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer}
 .icon-btn:hover{background:var(--hover)}
 .count{margin:var(--sp-4) 0 var(--sp-3);font-size:var(--fs-small)}
-.legacy-note{display:flex;align-items:flex-start;gap:6px;margin:0 0 var(--sp-3);font-size:var(--fs-small);line-height:var(--lh-small);max-width:72ch}
-.legacy-note .icon{flex:0 0 auto;margin-top:2px}
 .result-list{display:flex;flex-direction:column;gap:var(--sp-2)}
 .view-toggle{display:flex;align-items:center;background:var(--glass-bg-strong);border:1px solid var(--glass-border);border-radius:var(--r-pill);padding:3px;gap:3px;flex:0 0 auto}
 .view-toggle button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:38px;border:0;background:transparent;color:var(--muted);border-radius:var(--r-pill);cursor:pointer}

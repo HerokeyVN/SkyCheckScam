@@ -186,3 +186,24 @@ verification are recorded in the delivery note accompanying this report.
   precision and recall honestly before any threshold change.
 - Reading-order reconstruction using block geometry for two-column layouts.
 - Optional on-device benchmark harness for low-end Android timing.
+
+---
+
+## Addendum - recalibration after owner ground truth (2026-12-05)
+
+The first version of this report framed a 0-of-7 result on the real examples
+as acceptable caution. The project owner then stated that all seven images
+come from real scammer cases he knows, and chose to lower the threshold,
+accepting more false positives. Three additions were implemented the same
+day (see ADR-007 addendum): deposit-restructure analysis, middleman
+role-conflict analysis, and a dense-trading-profile combination (at least
+three commerce/authority facets alongside middleman or account-trading
+advertising; follower and post counts remain excluded).
+
+Re-running the same seven real images through the production scanner after
+the change: **7 of 7 return the caution state** (4-11 seconds per image on
+the same desktop headless Chrome). The synthetic credential-request control
+still warns. The synthetic reputation-claims profile image now also warns
+under the lowered threshold, which is the accepted trade-off the owner
+chose; claim-only text fixtures in the unit suite still return no
+detection. Automated tests: 123 passing.

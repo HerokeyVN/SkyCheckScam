@@ -57,3 +57,32 @@ choice.
   data are fetched from the tesseract CDN on first use; image content and
   OCR text never leave the device. Self-hosting the OCR assets remains a
   future option.
+
+## Addendum - owner recalibration (2026-12-05, later the same day)
+
+After reviewing the first live evaluation, the project owner supplied the
+ground truth the brief had withheld: all seven example images came from
+real scammer cases he knows. Against that ground truth the first calibration
+scored 0 of 7, which the owner judged useless in practice. He explicitly
+chose to lower the profile threshold, accepting more false positives. Three
+additions followed, all behaviour- or combination-based, none identity-based:
+
+1. Deposit restructure: a payment demand plus a promise to send money back
+   with an amount attached plus at least two distinct amounts warns as an
+   agreement change. Consent framing still downgrades it.
+2. Middleman role conflict: a speaker who sells something and claims the
+   middleman role for the same deal warns; pointing the buyer to a different
+   middleman cancels it.
+3. Dense trading profile: a profile combining middleman or account-trading
+   advertising with at least three distinct commerce/authority facets
+   (reputation insistence, group authority, external commerce links, extra
+   services such as instalments or currency exchange) warns. Follower and
+   post counts remain excluded by design: they say nothing about honesty
+   and would punish new legitimate traders.
+
+Re-evaluation on the same seven real images through the production scanner:
+7 of 7 now return the caution state (previously 0 of 7). The accepted cost:
+busy legitimate trading profiles with the same dense advertising surface
+will also draw a caution. The caution wording stays non-accusatory, and the
+claim-only fixtures in the unit suite (reputation claims without the
+commerce combination) still return no detection.

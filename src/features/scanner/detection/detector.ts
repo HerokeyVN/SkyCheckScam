@@ -58,11 +58,64 @@ export function agreementShift(text: string): InternalDetection | null {
   return { ruleId: 'agreement-shift', category: 'agreement_change', strength: guards.consent ? 'weak' : 'strong' }
 }
 
+const RETURN_PROMISE = /(gui lai|hoan lai|tra lai|hoan tien|gui tra|se gui|se hoan|se tra)\b[^.!?]{0,30}\d/
+// Deposit-restructure shape: a payment demand, a promise to send money back
+// with an amount attached, and at least two distinct amounts in play. From
+// one screenshot this cannot be told apart from every legitimate deposit,
+// but the owner accepted this caution-level trade-off on 2026-12-05 after
+// reviewing real cases; consent framing still downgrades it.
+export function depositRestructure(text: string): InternalDetection | null {
+  const folded = foldText(text).replace(/\s+/g, ' ')
+  const guards = guardsFor(folded)
+  if (guards.warning || guards.victim || guards.thirdPerson) return null
+  if (new Set(extractAmounts(folded)).size < 2) return null
+  if (!DEMAND.test(folded) || !RETURN_PROMISE.test(folded)) return null
+  return { ruleId: 'deposit-restructure', category: 'agreement_change', strength: guards.consent ? 'weak' : 'strong' }
+}
+
+const MIDDLEMAN_CLAIM = /\b(toi|tui|minh|em|anh|chi)\s+(giao dich trung gian|la trung gian|lam trung gian|nhan trung gian)\b|\b(nhan|lam)\s+(giao dich\s+)?trung gian\b/
+const SELLING_OFFER = /\b(toi|tui|minh|em|anh|chi)?\s*ban\s+(acc|tai khoan|\d)|\bgia\s+\d|\bban acc\b/
+const OTHER_MIDDLEMAN = /(trung gian khac|nguoi trung gian khac|tim nguoi trung gian|nho ban trung gian|qua trung gian khac)/
+// Role conflict: the same speaker sells something AND claims the middleman
+// role for the deal. Directing the buyer to a different middleman cancels it.
+export function middlemanRoleConflict(text: string): InternalDetection | null {
+  const folded = foldText(text).replace(/\s+/g, ' ')
+  const guards = guardsFor(folded)
+  if (guards.warning || guards.victim || guards.thirdPerson) return null
+  if (!MIDDLEMAN_CLAIM.test(folded) || !SELLING_OFFER.test(folded)) return null
+  if (OTHER_MIDDLEMAN.test(folded)) return null
+  return { ruleId: 'middleman-role-conflict', category: 'identity_impersonation', strength: 'strong' }
+}
+
+// Dense trading-profile combination (owner decision 2026-12-05: lower the
+// profile threshold). A profile that simultaneously advertises middleman or
+// trading services plus at least three distinct commerce/authority facets
+// earns a caution. Follower and post counts are deliberately NOT facets:
+// they say nothing about honesty and would punish new legitimate traders.
+const PROFILE_FACETS: [string, RegExp][] = [
+  ['middleman', /(gdtg|giao dich trung gian|\btrung gian\b)/],
+  ['trading', /(mua ban|ban acc|ban tai khoan|ban all|ban game|ban hang|trao doi acc|tim acc|shop acc|buon ban)/],
+  ['reputation', /(uy tin|\but\b)/],
+  ['authority', /(admin|chu\s+\d+\s*(group|nhom)|quan tri)/],
+  ['external', /[a-z0-9-]+\.(com|net|vn|store|shop)\b|\bzalo\b|\bqr\b/],
+  ['extras', /(tra gop|doi tien|usdt|len doi|24\/7|ho tro\s+\d+s)/]
+]
+export function profileCombination(text: string): InternalDetection | null {
+  const folded = foldText(text).replace(/\s+/g, ' ')
+  const guards = guardsFor(folded)
+  if (guards.warning || guards.victim || guards.thirdPerson) return null
+  const hits = PROFILE_FACETS.filter(([, re]) => re.test(folded)).map(([k]) => k)
+  const hasCommerce = hits.includes('middleman') || hits.includes('trading')
+  if (!hasCommerce || hits.length < 3) return null
+  return { ruleId: 'profile-claim-combination', category: 'service_offer', strength: 'strong' }
+}
+
 function evaluateInput(input: DetectionInput): InternalDetection[] {
   const out = new Map<string, InternalDetection>()
   for (const d of evaluateText(input.text, input.blocks)) out.set(d.ruleId, d)
-  const shift = agreementShift(input.text)
-  if (shift) out.set(shift.ruleId, shift)
+  for (const extra of [agreementShift(input.text), depositRestructure(input.text), middlemanRoleConflict(input.text), profileCombination(input.text)]) {
+    if (extra) out.set(extra.ruleId, extra)
+  }
   return [...out.values()]
 }
 

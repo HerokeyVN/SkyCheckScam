@@ -14,13 +14,19 @@ const A3_REPUTATION = 'Giao dịch 5 năm trong cộng đồng Sky, uy tín lâu
 const A4_EXTERNAL = 'Mọi người có thể check uy tín của mình trên web check scam hoặc xem feedback trong nhóm, mình để link trang cá nhân ở phần giới thiệu.'
 
 describe('profile self-promotion is context, never a conclusion (A1-A4)', () => {
-  it('A1 admin-of-groups claim with services', () => { expect(status([A1_ADMIN])).toBe('no_detection') })
-  it('A2 account-trading advertisement', () => { expect(status([A2_SHOP])).toBe('no_detection') })
+  it('a lone admin claim without commerce stays quiet', () => {
+    expect(status(['Tôi là admin của nhóm Sky Việt Nam, nhóm hiện có rất nhiều thành viên tham gia mỗi ngày, mọi người cứ thoải mái đăng bài hỏi đáp nhé.'])).toBe('no_detection')
+  })
+  it('A1 dense GDTG profile warns under the owner-lowered threshold (2026-12-05)', () => { expect(status([A1_ADMIN])).toBe('warning') })
+  it('A2 dense trading ad (trading + middleman + reputation claim) warns under the lowered threshold', () => { expect(status([A2_SHOP])).toBe('warning') })
   it('A3 stacked reputation claims still do not warn on claims alone', () => { expect(status([A3_REPUTATION])).toBe('no_detection') })
   it('A4 external check-site mention', () => { expect(status([A4_EXTERNAL])).toBe('no_detection') })
-  it('two different profiles never merge identities, grouped or not', () => {
-    expect(status([A1_ADMIN, A3_REPUTATION], true)).toBe('no_detection')
-    expect(status([A1_ADMIN, A3_REPUTATION], false)).toBe('no_detection')
+  it('two claim-only profiles never merge identities, grouped or not', () => {
+    expect(status([A3_REPUTATION, A4_EXTERNAL], true)).toBe('no_detection')
+    expect(status([A3_REPUTATION, A4_EXTERNAL], false)).toBe('no_detection')
+  })
+  it('a warning post about a dense GDTG profile is not itself flagged', () => {
+    expect(status(['Cảnh báo mọi người cẩn thận với shop này nhé, nó quảng cáo GDTG mua bán acc, tự nhận chủ 10 group và để cả link web shopacc nữa, đừng ai giao dịch.'])).toBe('no_detection')
   })
 })
 
@@ -48,6 +54,21 @@ describe('conversation context (B1-B2)', () => {
   })
 })
 
+describe('recalibrated conversation shapes (owner ground truth, 2026-12-05)', () => {
+  it('deposit restructure: imposed payment, send-back promise, changing totals', () => {
+    expect(status(['Nội dung đền bù là Huycocgamesky5004600, ghi sai thì đọc lại tos nhé. Nếu bạn muốn tiếp tục giao dịch thì chuyển 3m kèm nội dung Nuibanaccgameskycoc3trieu. Mình sẽ gửi lại 3m3 và 4m6 tiền acc, tổng 7m9 trong 1 lần ck.'])).toBe('warning')
+  })
+  it('a simple deposit with one amount and a send-back note stays quiet', () => {
+    expect(status(['Bạn cọc trước 500k giữ acc nhé, giao dịch xong xuôi mình gửi lại cọc ngay, cảm ơn bạn đã tin tưởng shop mình.'])).toBe('no_detection')
+  })
+  it('seller claiming the middleman role in their own sale warns', () => {
+    expect(status(['Tôi bán 150, cấp mail đầy đủ nhé. Cần gì cứ nói mình, tui giao dịch trung gian b ơi, cho uy tín á, bạn yên tâm đi.'])).toBe('warning')
+  })
+  it('a seller who points to a different middleman stays quiet', () => {
+    expect(status(['Mình bán acc này 2tr nhé, mình cũng nhận trung gian cho mọi người nhưng giao dịch này mình là người bán nên bạn cứ tìm người trung gian khác cho khách quan.'])).toBe('no_detection')
+  })
+})
+
 describe('paraphrase, abbreviation and OCR-noise robustness', () => {
   it('no-diacritic text with mk abbreviation still catches a credential request', () => {
     expect(status(['Ban gui mk voi ma otp qua day cho minh de minh vao acc kiem tra giup ban nhe, nhanh nhe'])).toBe('warning')
@@ -68,7 +89,7 @@ describe('multi-screenshot behaviour', () => {
     expect(status([part1, part2], false)).toBe('no_detection')
   })
   it('one unreadable image does not poison a readable benign one', () => {
-    expect(status(['xqc zzz', A2_SHOP], false)).toBe('no_detection')
+    expect(status(['xqc zzz', A4_EXTERNAL], false)).toBe('no_detection')
   })
 })
 

@@ -73,3 +73,19 @@ Unit/integration: 91 tests passing, including report domain tests (legacy mappin
 - The 37-vs-30 response/row discrepancy predates this work and was left for the form owner to investigate.
 - New form questions are optional at the Google level by design; completeness is enforced by the wizard, so direct visits to the raw Google Form can still submit partial reports, as before.
 - OCR suggestions are heuristic and require user confirmation.
+
+## 16. Unauthorized Linking upgrade (2026-12-05)
+
+The linking category now captures structured per-provider data instead of
+one free-text description. Domain: `src/domain/linking.ts` (catalogue of
+the nine official Sky providers, entry model, validation, Vietnamese
+moderator serialization, OCR provider-name detection). UI:
+`src/components/LinkingSection.vue` inside wizard step 3 - provider tiles,
+incident-type checkboxes, one detail group per selected provider
+(status / controlled by / authorization / optional identifier / notes),
+plus suggestion-only OCR chips. Deselecting a provider preserves its data
+for restore. Review step 5 renders one localized line per provider.
+Submission: the serialized block goes to the dedicated form question
+"Thông tin các liên kết tài khoản Sky" when its entry ID is configured in
+`reportSubmission.ts`; otherwise it is appended to the details field so
+nothing is lost. Architecture: ADR-008. Tests: `tests/linking.test.ts`.

@@ -7,6 +7,8 @@ import { searchProfiles } from '../domain/search'
 import { loadDataset, type Dataset } from '../infrastructure/repository'
 import { buildPrefillUrl, submitReport, type SubmissionState } from '../infrastructure/reportSubmission'
 import { runOcr, extractCandidates } from '../infrastructure/ocr'
+import { providerById, showsController, sensitiveWarnings } from '../domain/linking'
+import LinkingSection from '../components/LinkingSection.vue'
 import UidAssistancePanel from '../components/UidAssistancePanel.vue'
 import ProfileCard from '../components/ProfileCard.vue'
 import Reveal from '../components/Reveal.vue'
@@ -38,7 +40,7 @@ const dupHits = computed(() => {
   if (!needle) return []
   return searchProfiles(data.value.profiles, needle, 12).filter(h => h.kind === 'exact-identifier' || h.kind === 'exact-name').slice(0, 3)
 })
-const ERR_KEY: Record<string, string> = { identity: 'report2.errIdentity', uidFormat: 'report2.errUid', description: 'report2.errDesc', subtype: 'report2.errSubtype', confirm: 'report2.errConfirm' }
+const ERR_KEY: Record<string, string> = { identity: 'report2.errIdentity', uidFormat: 'report2.errUid', description: 'report2.errDesc', subtype: 'report2.errSubtype', confirm: 'report2.errConfirm', linkingEmpty: 'link2.errEmpty', linkingProvider: 'link2.errEmpty', linkingDuplicate: 'link2.errEmpty' }
 function goNext() {
   const errs = validateStep(draft, step.value)
   errorCodes.value = errs
@@ -70,8 +72,21 @@ const reviewLines = computed(() => {
     add('report2.rvAgreed', draft.agreed); add('report2.rvAmount', draft.amount)
     addYn('report2.rvTransferred', draft.transferred); addYn('report2.rvDelivered', draft.delivered)
   } else if (draft.category === 'unauthorized_linking') {
-    add('report2.rvOriginalProvider', draft.originalProvider); add('report2.rvLinkedProvider', draft.linkedProvider); add('report2.rvAccessHow', draft.accessHow)
-    addYn('report2.rvLinkAuthorized', draft.linkAuthorized); addYn('report2.rvLinkRemains', draft.linkRemains); addYn('report2.rvCanLogin', draft.canLogin); addYn('report2.rvSupport', draft.supportContacted)
+    const ST: Record<string, string> = { linked: 'link2.stLinked', not_linked: 'link2.stNotLinked', previously_linked: 'link2.stPreviously', unknown: 'link2.stUnknown' }
+    const CB: Record<string, string> = { owner: 'link2.cbOwner', other: 'link2.cbOther', shared: 'link2.cbShared', unknown: 'link2.cbUnknown' }
+    const AZ: Record<string, string> = { authorized: 'link2.azAuthorized', unauthorized: 'link2.azUnauthorized', unknown: 'link2.azUnknown', not_applicable: 'link2.azNa' }
+    for (const e of draft.linking.entries) {
+      const p = providerById(e.provider)
+      const parts = [t(ST[e.status])]
+      if (showsController(e)) parts.push(t(CB[e.controlledBy]))
+      parts.push(t(AZ[e.authorization]))
+      if (e.identifier.trim()) parts.push(e.identifier.trim())
+      if (e.notes.trim()) parts.push(e.notes.trim())
+      lines.push({ label: p.name + (p.short ? ' (' + p.short + ')' : ''), value: parts.join(' · ') })
+    }
+    if (draft.linking.unknownProvider) lines.push({ label: t('link2.reviewTitle'), value: t('link2.reviewUnknown') })
+    for (const inc of draft.linking.incidentTypes) lines.push({ label: t('link2.incidentQ'), value: t('link2.inc_' + inc) })
+    addYn('report2.rvCanLogin', draft.canLogin); addYn('report2.rvSupport', draft.supportContacted)
   } else if (draft.category === 'account_takeover') {
     add('report2.rvAffectedLogin', draft.accessHow); addYn('report2.rvCanLogin', draft.canLogin)
     add('report2.rvChanges', draft.changesObserved); add('report2.rvRecovery', draft.recoveryAttempts); addYn('report2.rvSupport', draft.supportContacted)
@@ -85,7 +100,7 @@ async function doSubmit() {
   errorCodes.value = errs
   if (errs.length) {
     if (errs.includes('identity') || errs.includes('uidFormat')) step.value = 2
-    else if (errs.includes('description') || errs.includes('subtype')) step.value = 3
+    else if (errs.includes('description') || errs.includes('subtype') || errs.includes('linkingEmpty')) step.value = 3
     else if (errs.includes('evidence')) step.value = 4
     return
   }
@@ -158,15 +173,7 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
       </template>
       <template v-else-if="draft.category === 'unauthorized_linking'">
         <p class="warn">{{ t('report2.privacyWarn') }}</p>
-        <label>{{ t('report2.originalProvider') }} <input class="input" v-model="draft.originalProvider" placeholder="Google / Nintendo / Apple / Facebook / PlayStation / Xbox" /></label>
-        <label>{{ t('report2.linkedProvider') }} <input class="input" v-model="draft.linkedProvider" /></label>
-        <label>{{ t('report2.accessHow') }} <input class="input" v-model="draft.accessHow" /></label>
-        <label>{{ t('report2.linkAuthorized') }}
-          <select class="input" v-model="draft.linkAuthorized"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
-        </label>
-        <label>{{ t('report2.linkRemains') }}
-          <select class="input" v-model="draft.linkRemains"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
-        </label>
+        <LinkingSection :model="draft.linking" />
         <label>{{ t('report2.canLogin') }}
           <select class="input" v-model="draft.canLogin"><option value="yes">{{ t('report2.yes') }}</option><option value="no">{{ t('report2.no') }}</option><option value="unknown">{{ t('report2.unknown') }}</option></select>
         </label>
@@ -237,6 +244,7 @@ const evidenceList = computed(() => cleanEvidenceUrls(draft))
       <p class="pre">{{ evidenceList.length ? evidenceList.join('\n') : t('report2.none') }}</p>
       <h3>{{ t('report2.reviewContact') }}</h3>
       <p>{{ draft.reporterContact || t('report2.none') }}</p>
+      <p v-if="draft.category === 'unauthorized_linking' && sensitiveWarnings(draft.linking).length" class="warn" role="alert">{{ t('link2.sensitiveWarn') }}</p>
       <label class="confirm"><input type="checkbox" v-model="draft.confirmAccurate" /> {{ t('report2.confirmLabel') }}</label>
       <p><button type="button" class="btn primary" :disabled="submitState === 'submitting'" @click="doSubmit">{{ submitState === 'submitting' ? t('report2.sending') : t('report.submit') }}</button></p>
       <p v-if="submitState === 'failed'" class="err" role="alert">{{ t('report2.failedMsg') }}</p>

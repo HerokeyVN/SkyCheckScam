@@ -1,5 +1,5 @@
 import type { ReportDraft } from '../domain/report'
-import { CATEGORY_LABEL_VI, buildDescription, buildDetailsBlock, cleanEvidenceUrls, composeContactInfo, legacyScamType } from '../domain/report'
+import { CATEGORY_LABEL_VI, buildDescription, buildDetailsBlock, buildLinkingBlock, cleanEvidenceUrls, composeContactInfo, legacyScamType } from '../domain/report'
 
 // Dedicated Google Forms adapter for the Smart Report Wizard. All entry IDs
 // live here and nowhere else. They were read from the form's own pre-filled
@@ -28,7 +28,21 @@ export const REPORT_ENTRIES = {
   otherId: 'entry.607716627',
   incidentDate: 'entry.357929870',
   details: 'entry.798440533',
+  // Dedicated paragraph question for the structured linking block,
+  // appended to the live form on 2026-12-05 and read back from the
+  // form's own pre-filled link (entry.1104343350). While this were empty
+  // the block would ride inside the details field instead.
+  linking: 'entry.1104343350',
 } as const
+
+// Where the serialized linking block goes: its own field when the form
+// has the dedicated question, otherwise appended to the details field.
+export function detailsValue(d: ReportDraft): string {
+  const base = buildDetailsBlock(d)
+  const block = buildLinkingBlock(d)
+  if (!block || REPORT_ENTRIES.linking) return base
+  return base ? base + '\n\n' + block : block
+}
 
 export function buildPrefillUrl(d: ReportDraft): string {
   const params = new URLSearchParams()
@@ -40,7 +54,8 @@ export function buildPrefillUrl(d: ReportDraft): string {
   put(REPORT_ENTRIES.fbName, d.fbName)
   put(REPORT_ENTRIES.otherId, d.otherId)
   put(REPORT_ENTRIES.incidentDate, d.incidentDate)
-  put(REPORT_ENTRIES.details, buildDetailsBlock(d))
+  put(REPORT_ENTRIES.details, detailsValue(d))
+  if (REPORT_ENTRIES.linking) put(REPORT_ENTRIES.linking, buildLinkingBlock(d))
   put(REPORT_ENTRIES.contactInfo, composeContactInfo(d))
   put(REPORT_ENTRIES.scamType, legacyScamType(d))
   put(REPORT_ENTRIES.description, buildDescription(d))
@@ -68,7 +83,8 @@ export function buildFieldMap(d: ReportDraft): Record<string, string> {
   put(REPORT_ENTRIES.fbName, d.fbName)
   put(REPORT_ENTRIES.otherId, d.otherId)
   put(REPORT_ENTRIES.incidentDate, d.incidentDate)
-  put(REPORT_ENTRIES.details, buildDetailsBlock(d))
+  put(REPORT_ENTRIES.details, detailsValue(d))
+  if (REPORT_ENTRIES.linking) put(REPORT_ENTRIES.linking, buildLinkingBlock(d))
   put(REPORT_ENTRIES.contactInfo, composeContactInfo(d))
   put(REPORT_ENTRIES.scamType, legacyScamType(d))
   put(REPORT_ENTRIES.description, buildDescription(d))

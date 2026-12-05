@@ -16,7 +16,9 @@ describe('smart report domain', () => {
   it('details block keeps category-specific facts and skips other categories', () => {
     const d = emptyDraft(); d.category = 'unauthorized_linking'; d.linkedProvider = 'Nintendo'; d.linkAuthorized = 'no'
     const block = buildDetailsBlock(d)
-    expect(block).toContain('Unauthorized linked provider: Nintendo')
+    // Legacy free-text provider is still honoured; per-provider structured
+    // data now travels in buildLinkingBlock instead of this block.
+    expect(block).toContain('Linked provider (legacy free text): Nintendo')
     expect(block).not.toContain('Transaction type')
   })
   it('description is built only from user text', () => {

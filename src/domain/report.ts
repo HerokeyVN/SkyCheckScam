@@ -1,5 +1,6 @@
 // Smart Report domain model. Pure logic: validation, narrative building and
 // Google Forms value mapping. No entry IDs live here - the adapter owns them.
+import { emptyLinking, serializeLinking, validateLinking, type LinkingDetails } from './linking'
 export type ReportCategory = 'scam' | 'unauthorized_linking' | 'account_takeover' | 'other'
 export type LegacyScamType = 'Account Theft' | 'Payment Without Delivery' | 'Fake Middleman' | 'Fake Screenshots/Evidence' | 'Other'
 
@@ -34,6 +35,8 @@ export interface ReportDraft {
   warningLinks: string
   reporterContact: string
   confirmAccurate: boolean
+  // Structured multi-provider linking data (unauthorized_linking only).
+  linking: LinkingDetails
 }
 
 export function emptyDraft(): ReportDraft {
@@ -44,6 +47,7 @@ export function emptyDraft(): ReportDraft {
     canLogin: 'unknown', supportContacted: 'unknown', changesObserved: '', recoveryAttempts: '',
     incidentDate: '', timelineStart: '', timelineAgreed: '', timelineHappened: '', timelineOutcome: '',
     description: '', evidenceUrls: [''], warningLinks: '', reporterContact: '', confirmAccurate: false,
+    linking: emptyLinking(),
   }
 }
 
@@ -87,11 +91,12 @@ export function buildDetailsBlock(d: ReportDraft): string {
     lines.push('Transferred: ' + yn(d.transferred))
     lines.push('Delivered: ' + yn(d.delivered))
   } else if (d.category === 'unauthorized_linking') {
+    // The structured per-provider data travels in its own form field
+    // (see buildLinkingBlock); only the account-level facts stay here.
+    // Legacy free-text fields are still honoured if present.
     if (d.originalProvider) lines.push('Original provider: ' + d.originalProvider)
-    if (d.linkedProvider) lines.push('Unauthorized linked provider: ' + d.linkedProvider)
+    if (d.linkedProvider) lines.push('Linked provider (legacy free text): ' + d.linkedProvider)
     if (d.accessHow) lines.push('Access obtained via: ' + d.accessHow)
-    lines.push('Linking authorized: ' + yn(d.linkAuthorized))
-    lines.push('Unwanted link remains: ' + yn(d.linkRemains))
     lines.push('Owner can still log in: ' + yn(d.canLogin))
     lines.push('Official support contacted: ' + yn(d.supportContacted))
   } else if (d.category === 'account_takeover') {
@@ -118,6 +123,12 @@ export function buildDescription(d: ReportDraft): string {
   return parts.join('\n\n')
 }
 
+// The serialized linking block sent to its dedicated form field. Empty
+// for every other category and for a linking report with nothing declared.
+export function buildLinkingBlock(d: ReportDraft): string {
+  return d.category === 'unauthorized_linking' ? serializeLinking(d.linking) : ''
+}
+
 export function validateStep(d: ReportDraft, step: number): string[] {
   const errs: string[] = []
   if (step === 2) {
@@ -127,6 +138,7 @@ export function validateStep(d: ReportDraft, step: number): string[] {
   if (step === 3) {
     if (!buildDescription(d)) errs.push('description')
     if (d.category === 'scam' && !d.scamSubtype) errs.push('subtype')
+    if (d.category === 'unauthorized_linking') errs.push(...validateLinking(d.linking))
   }
   if (step === 4 || step === 5) {
     for (const u of cleanEvidenceUrls(d)) { try { const url = new URL(u); if (url.protocol !== 'http:' && url.protocol !== 'https:') errs.push('evidence') } catch { errs.push('evidence') } }
@@ -134,6 +146,7 @@ export function validateStep(d: ReportDraft, step: number): string[] {
   if (step === 5) {
     if (!composeContactInfo(d)) errs.push('identity')
     if (!buildDescription(d)) errs.push('description')
+    if (d.category === 'unauthorized_linking') errs.push(...validateLinking(d.linking))
     if (!d.confirmAccurate) errs.push('confirm')
   }
   return errs

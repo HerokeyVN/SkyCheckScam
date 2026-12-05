@@ -55,8 +55,8 @@ function onOcrFile(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
   if (!file) return
   ocrBusy.value = true; ocrPct.value = 0
-  const h = runOcr(file, p => { ocrPct.value = p })
-  h.promise.then(text => { ocrText.value = text }).catch(() => { ocrText.value = '' }).finally(() => { ocrBusy.value = false })
+  const h = runOcr(file, (_ph, p) => { ocrPct.value = p })
+  h.promise.then(res => { ocrText.value = res.text }).catch(() => { ocrText.value = '' }).finally(() => { ocrBusy.value = false })
 }
 function insertOcr(line: string) { draft.description = (draft.description ? draft.description + '\n' : '') + line }
 const TX_LABEL: Record<string, string> = { 'Sky account trading': 'report2.txAccount', 'Hearts': 'report2.txHearts', 'IAP': 'report2.txIap', 'Season Pass': 'report2.txPass', 'Middleman transaction': 'report2.txMidman', 'Other': 'report2.txOther' }

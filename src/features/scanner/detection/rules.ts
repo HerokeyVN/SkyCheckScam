@@ -10,32 +10,36 @@ export interface Rule {
   category: import('./types').PatternCategory
   strength: 'strong' | 'weak'
   respectNegation: boolean
+  // When the surrounding message frames the act as mutually agreed (asking
+  // consent, citing a prior agreement), a strong payment rule is downgraded
+  // to a weak agreement_change note instead of firing on its own.
+  consentDowngrades?: boolean
   pattern: RegExp
 }
-const R = (id: string, category: Rule['category'], strength: Rule['strength'], pattern: RegExp, respectNegation = true): Rule =>
-  ({ id, category, strength, respectNegation, pattern })
+const R = (id: string, category: Rule['category'], strength: Rule['strength'], pattern: RegExp, respectNegation = true, consentDowngrades = false): Rule =>
+  ({ id, category, strength, respectNegation, consentDowngrades, pattern })
 export const RULES: Rule[] = [
   // --- strong ---
   R('credential-request', 'credential_request', 'strong',
-    /(gui|dua|cho|xin|nhap|can|bat)\b[^.!?]{0,25}(mat khau|password|ma otp|\botp\b|ma xac thuc|ma dang nhap|code xac thuc)/),
+    /(gui|dua|cho|xin|nhap|can|bat)\b[^.!?]{0,25}(mat khau|\bmk\b|password|ma otp|\botp\b|ma xac thuc|ma dang nhap|code xac thuc)/),
   R('credential-ownership', 'credential_request', 'strong',
     /(mat khau|ma otp|ma xac thuc)\b[^.!?]{0,20}cua (ban|em|anh|chi)\b/),
   R('takeover-handover', 'account_takeover', 'strong',
     /(dua|giao|cho muon)\b[^.!?]{0,20}(acc|tai khoan|account)\b[^.!?]{0,25}cho (toi|minh|em|anh|chi)\b/),
   R('takeover-login', 'account_takeover', 'strong',
     /(dang nhap|login|vao acc)\b[^.!?]{0,25}(bang|vao)\b[^.!?]{0,15}(acc|tai khoan)\s+cua (ban|em)\b/),
-  R('linking-provider-mine', 'account_linking', 'strong',
-    /(lien ket|gan|ket noi)\b[^.!?]{0,45}(nintendo|google|apple|steam|psn|facebook)\b[^.!?]{0,35}cua (toi|minh|tui|em)\b/),
+  R('linking-provider-own', 'account_linking', 'weak',
+    /(lien ket|gan|ket noi)\b[^.!?]{0,40}(nintendo|google|apple|steam|psn|facebook)\b/),
   R('linking-provider-into-yours', 'account_linking', 'strong',
     /\b(nintendo|google|apple|steam|psn)\s+cua (toi|minh|tui|em)\b[^.!?]{0,30}(vao|len)\s+(acc|tai khoan)/),
   R('linking-ask-permission', 'account_linking', 'strong',
     /cho (toi|minh|tui|em)\s+(lien ket|gan|ket noi)\b/),
   R('payment-hide-description', 'payment_anomaly', 'strong',
-    /(khong can|dung|khong nen|bo|thay|doi|sua)\b[^.!?]{0,15}(ghi|viet)?\s*(noi dung|nd)\b/, false),
+    /(khong can|dung|khong nen|bo|thay|doi|sua)\b[^.!?]{0,15}(ghi|viet)?\s*(noi dung|nd)\b/, false, true),
   R('payment-fake-description', 'payment_anomaly', 'strong',
-    /(ghi|viet)\s+(la|thanh)\s+(qua tang|tra no|vay tien|muon tien|nap tien dung|tien an|tien hoc)/, false),
+    /(ghi|viet)\s+(la|thanh)\s+(qua tang|tra no|vay tien|muon tien|nap tien dung|tien an|tien hoc)/, false, true),
   R('payment-change-description', 'payment_anomaly', 'strong',
-    /(doi|sua|thay)\b[^.!?]{0,15}(noi dung|nd)\s+(chuyen khoan|ck)\b/, false),
+    /(doi|sua|thay)\b[^.!?]{0,15}(noi dung|nd)\s+(chuyen khoan|ck)\b/, false, true),
   // --- weak ---
   R('authority-first-person', 'authority_claim', 'weak',
     /\b(toi|minh|em|anh|chi)\s+la\s+(admin|mod|quan tri vien|quan tri|chu nhom|truong nhom|nguoi quan ly)\b/),
@@ -60,5 +64,22 @@ export const RULES: Rule[] = [
   R('iap-pay-first-rev', 'iap_trade', 'weak',
     /(chuyen truoc|ck truoc|tra truoc)\b[^.!?]{0,30}(iap|season pass|pass)\b/),
   R('heart-risky-terms', 'heart_trade', 'weak',
-    /\b\d{3,}\s*(tim|heart|hearts)\b[^.!?]{0,45}(chuyen truoc|ck truoc|doi iap|lay iap truoc)/)
+    /\b\d{3,}\s*(tim|heart|hearts)\b[^.!?]{0,45}(chuyen truoc|ck truoc|doi iap|lay iap truoc)/),
+  // Extra payment paired with a refund promise: a classic fee-fraud shape.
+  // Consent framing downgrades it like the other payment rules.
+  R('payment-extra-refund', 'payment_anomaly', 'strong',
+    /(chuyen|ck|gui|nap)\s+(them|tiep)\b[^.!?]{0,60}(hoan|tra lai|refund)/, true, true),
+  R('payment-refund-promise', 'payment_anomaly', 'strong',
+    /(hoan|tra lai|refund)\b[^.!?]{0,50}(chuyen|ck|gui|nap)\s+(them|tiep)\b/, true, true),
+  // --- claim-only families: self-promotion is context, never evidence on its
+  // own. These are weak AND claim-class, so the aggregator never lets claims
+  // alone (in any number) produce a warning. ---
+  R('middleman-service-offer', 'service_offer', 'weak',
+    /\b(nhan|lam)\s+(giao dich\s+)?trung gian\b|\btrung gian\b[^.!?]{0,20}(cho moi nguoi|moi giao dich|uy tin)/),
+  R('reputation-years', 'reputation_claim', 'weak',
+    /(giao dich|kinh doanh|ban acc|ban hang|lam dich vu|trong nghe)\b[^.!?]{0,20}\d+\s*nam\b|uy tin\s+(lau nam|nhieu nam)/),
+  R('authority-group-owner', 'authority_claim', 'weak',
+    /\bchu\s+\d+\s*(group|nhom)\b|\badmin\b[^.!?]{0,15}\d+\s*(group|nhom)\b/),
+  R('reputation-external-check', 'external_guarantee', 'weak',
+    /uy tin\b[^.!?]{0,30}(tren web|o web|qua web|tren trang|check duoc|co tren web|duoc check)/)
 ]

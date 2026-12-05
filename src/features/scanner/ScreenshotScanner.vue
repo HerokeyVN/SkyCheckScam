@@ -2,7 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { loadDataset, type Dataset } from '../../infrastructure/repository'
-import { runOcr, extractCandidates } from '../../infrastructure/ocr'
+import { runOcr, extractCandidates, terminateOcr, type OcrResult } from '../../infrastructure/ocr'
 import { searchProfiles } from '../../domain/search'
 import type { SearchHit } from '../../domain/types'
 import { analyzeScreenshots } from './detection/detector'
@@ -22,9 +22,9 @@ const { t } = useI18n()
 const data = ref<Dataset | null>(null)
 onMounted(async () => { try { data.value = await loadDataset() } catch { /* lookup simply unavailable */ } })
 
-interface Item { id: number; file: File; url: string; name: string; state: 'ready' | 'reading' | 'done' | 'error'; pct: number }
+interface Item { id: number; file: File; url: string; name: string; state: 'ready' | 'reading' | 'done' | 'error'; pct: number; prep: boolean }
 const items = ref<Item[]>([])
-const sameTx = ref(true)
+const sameTx = ref(false)
 const phase = ref<'idle' | 'reading' | 'analyzing' | 'done' | 'failed'>('idle')
 const status = ref<DetectionStatus | null>(null)
 const dbHits = ref<SearchHit[]>([])
@@ -48,7 +48,7 @@ async function addFiles(files: File[]) {
   for (const f of files) {
     if (items.value.length >= MAX_FILES) { skipped = true; break }
     if (!(await sniffImage(f))) { skipped = true; continue }
-    items.value.push({ id: ++seq, file: f, url: URL.createObjectURL(f), name: f.name || t('scan.imageN', { n: seq }), state: 'ready', pct: 0 })
+    items.value.push({ id: ++seq, file: f, url: URL.createObjectURL(f), name: f.name || t('scan.imageN', { n: seq }), state: 'ready', pct: 0, prep: false })
   }
   notice.value = skipped ? t('scan.fileError') : ''
   if (items.value.length) { status.value = null; phase.value = 'idle' }
@@ -64,28 +64,29 @@ function clearAll() {
   for (const it of items.value) URL.revokeObjectURL(it.url)
   items.value = []; dbHits.value = []; status.value = null; phase.value = 'idle'; notice.value = ''
 }
-onUnmounted(() => { for (const it of items.value) URL.revokeObjectURL(it.url) })
+onUnmounted(() => { for (const it of items.value) URL.revokeObjectURL(it.url); void terminateOcr() })
 
 async function analyze() {
   if (!items.value.length || phase.value === 'reading') return
   cancelled = false
   phase.value = 'reading'; status.value = null; dbHits.value = []; notice.value = ''
-  const texts: string[] = []
+  const results: OcrResult[] = []
   let failures = 0
-  for (const it of items.value) {
+  for (const [idx, it] of items.value.entries()) {
     if (cancelled) break
-    it.state = 'reading'; it.pct = 0
-    handle = runOcr(it.file, pct => { it.pct = pct })
+    it.state = 'reading'; it.pct = 0; it.prep = true
+    handle = runOcr(it.file, (ph, pct) => { it.prep = ph === 'preparing'; it.pct = pct }, idx)
     try {
-      const text = await handle.promise
-      texts.push(text); it.state = 'done'
+      const res = await handle.promise
+      results.push(res); it.state = 'done'
     } catch { it.state = 'error'; failures++ }
     finally { handle = null }
   }
+  const texts = results.map(r => r.text)
   if (cancelled) { phase.value = 'idle'; return }
   phase.value = 'analyzing'
   // Pattern analysis: only the public three-state result is kept.
-  const outcome = analyzeScreenshots(texts.map(text => ({ text })), { grouped: sameTx.value })
+  const outcome = analyzeScreenshots(results.map(r => ({ text: r.text, blocks: r.blocks, ocrQuality: r.confidence })), { grouped: sameTx.value })
   status.value = outcome.public.status
   // Database cross-reference stays a separate, clearly labelled lookup.
   if (data.value) {
@@ -119,7 +120,7 @@ async function cancel() { cancelled = true; if (handle) await handle.cancel() }
         <img :src="it.url" alt="" />
         <figcaption>
           <span class="pname">{{ it.name }}</span>
-          <span class="muted small">{{ it.state === 'reading' ? t('scan.reading') + ' ' + it.pct + '%' : it.state === 'done' ? t('scan.doneRead') : it.state === 'error' ? t('scan.stateIns') : t('scan.ready') }}</span>
+          <span class="muted small">{{ it.state === 'reading' ? (it.prep ? t('scan2.phasePreparing') : t('scan.reading') + ' ' + it.pct + '%') : it.state === 'done' ? t('scan.doneRead') : it.state === 'error' ? t('scan.stateIns') : t('scan.ready') }}</span>
         </figcaption>
         <button class="icon-btn" type="button" :aria-label="t('scan.remove')" @click="removeItem(it)"><Icon name="x" :size="15" /></button>
       </figure>

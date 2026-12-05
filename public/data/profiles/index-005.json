@@ -2175,6 +2175,62 @@
    "reportCount": 1,
    "eventDate": null,
    "method": null
+  },
+  {
+   "id": "SCS483",
+   "fbName": "Kẹo Đường",
+   "realName": null,
+   "fbUID": [
+    "yumeii.520"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Ngân hàng TMCP Quân Đội",
+     "bankNumber": "0918866843",
+     "name": "TRAN BICH NGOC"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1CfDgfr3Zb/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS483"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS484",
+   "fbName": "Ch Haf",
+   "realName": null,
+   "fbUID": [
+    "guwae0"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "BIDV",
+     "bankNumber": "8891186704",
+     "name": "NEANG NY TA"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://docs.google.com/document/d/13t7f_HrbDxPGa37sYoCkwHLGKY5uIsooFXV1A6iKj0I/edit?usp=sharing",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS484"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
   }
  ]
 }

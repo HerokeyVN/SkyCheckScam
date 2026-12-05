@@ -97,7 +97,6 @@ function onPanelUid(uid: string) { if (data.value) fbResult.value = performUidLo
     <p class="stats-strip on-bg">
       <span><strong>{{ data.stats.totalProfiles }}</strong> {{ t('home.published') }}</span>
     </p>
-    <p class="note muted">{{ t('home.disclaimer') }}</p>
   </section>
 </template>
 <style scoped>

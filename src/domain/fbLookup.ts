@@ -1,6 +1,6 @@
 import { classifyFbInput } from './facebook'
+import { findTrustedByUid, findTrustedByUsername, type TrustedEntry } from './trusted'
 import { searchProfiles } from './search'
-import { findTrustedByUid, type TrustedEntry } from './trusted'
 import type { LegitProfile, PublicProfile, SearchHit } from './types'
 
 // Shared Facebook lookup workflow used by BOTH the Homepage and the Smart
@@ -22,7 +22,7 @@ const EMPTY: FbLookupResult = { status: 'invalid_input', uid: null, username: nu
 
 export function performUidLookup(data: LookupData, uidRaw: string): FbLookupResult {
   const c = classifyFbInput(uidRaw)
-  if (c.type === 'username') return { ...EMPTY, status: 'uid_required', username: c.username, usernameHits: searchProfiles(data.profiles, c.username, 20) }
+  if (c.type === 'username') return { ...EMPTY, status: 'uid_required', username: c.username, usernameHits: searchProfiles(data.profiles, c.username, 20), trustedHits: findTrustedByUsername(data.legit, c.username) }
   if (c.type !== 'uid') return { ...EMPTY }
   const exactHits = searchProfiles(data.profiles, c.uid, 20)
   return {
@@ -35,7 +35,7 @@ export function performUidLookup(data: LookupData, uidRaw: string): FbLookupResu
 export function performFbLookup(data: LookupData, input: string): FbLookupResult {
   const c = classifyFbInput(input)
   if (c.type === 'uid') return performUidLookup(data, c.uid)
-  if (c.type === 'username') return { ...EMPTY, status: 'uid_required', username: c.username, usernameHits: searchProfiles(data.profiles, c.username, 20) }
+  if (c.type === 'username') return { ...EMPTY, status: 'uid_required', username: c.username, usernameHits: searchProfiles(data.profiles, c.username, 20), trustedHits: findTrustedByUsername(data.legit, c.username) }
   return { ...EMPTY }
 }
 

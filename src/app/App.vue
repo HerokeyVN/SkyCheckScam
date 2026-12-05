@@ -27,7 +27,6 @@ const links = [
   { name: 'home', key: 'nav.home', to: '/', icon: 'home' },
   { name: 'check', key: 'nav.check', to: '/check', icon: 'shield' },
   { name: 'database', key: 'nav.database', to: '/database', icon: 'database' },
-  { name: 'trusted', key: 'nav.trusted', to: '/trusted', icon: 'shield' },
   { name: 'report', key: 'nav.report', to: '/report', icon: 'report' },
   { name: 'guide', key: 'nav.guide', to: '/guide', icon: 'guide' },
   { name: 'appeal', key: 'nav.appeal', to: '/appeal', icon: 'appeal' }

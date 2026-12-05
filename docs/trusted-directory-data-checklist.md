@@ -1,3 +1,5 @@
+# [ARCHIVED 2026-12-05: the directory is hidden per ADR-009; entries surface only on exact UID/username lookup, and LG4/LG7/LG31 were removed. This checklist is kept for the data history.]
+
 # Trusted Directory - Data Completion Checklist
 
 Generated from a read-only audit of public/data/legit.json (33 records). Nothing in the published data was changed. The site already derives each profile link from the stored UID or username; the fields below are what an administrator still needs to confirm and record before any entry may be presented as verified.

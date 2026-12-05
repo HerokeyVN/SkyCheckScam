@@ -84,6 +84,11 @@ function doChat() { chatStatus.value = analyzeScreenshots([{ text: chatText.valu
         </div>
       </div>
       <UidAssistancePanel v-if="fbResult && fbResult.status === 'uid_required'" :hits="fbResult.usernameHits" @check-uid="onPanelUid" />
+      <div v-if="fbResult && fbResult.status === 'uid_required' && fbResult.trustedHits.length" class="trusted-hits">
+        <h3 class="sub-title"><Icon name="shield" :size="18" /> {{ t('trusted2.uidHitTitle') }}</h3>
+        <p class="muted small">{{ t('trusted2.uidHitNote') }}</p>
+        <TrustedEntry v-for="e in fbResult.trustedHits" :key="e.id" :entry="e" />
+      </div>
     </div>
 
     <div v-show="tool === 'screenshot'" role="tabpanel" id="panel-screenshot" aria-labelledby="tab-screenshot">
@@ -123,7 +128,7 @@ function doChat() { chatStatus.value = analyzeScreenshots([{ text: chatText.valu
 .intro{margin:.1rem 0 .5rem}
 .chat-box{width:100%;resize:vertical;min-height:9rem}
 .sub-title{display:flex;align-items:center;gap:.4rem;font-size:.98rem;margin:.7rem 0 .35rem}
-.trusted-hits{margin-top:.9rem;display:grid;gap:.5rem}
 .guide-line{display:flex;align-items:center;gap:.4rem;margin:.2rem 0 0}
 .guide-line a{color:var(--accent-strong)}
+.trusted-hits{margin-top:.9rem;display:grid;gap:.5rem}
 </style>

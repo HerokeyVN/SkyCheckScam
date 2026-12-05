@@ -10,7 +10,6 @@ import UidAssistancePanel from '../components/UidAssistancePanel.vue'
 import type { SearchHit } from '../domain/types'
 import ProfileCard from '../components/ProfileCard.vue'
 import TrustedEntry from '../components/TrustedEntry.vue'
-import { toTrustedEntry } from '../domain/trusted'
 import Icon from '../components/Icon.vue'
 import Reveal from '../components/Reveal.vue'
 import { m as motion } from 'motion-v'
@@ -60,6 +59,11 @@ function onPanelUid(uid: string) { if (data.value) fbResult.value = performUidLo
   <section v-if="searched" class="section">
     <template v-if="fbResult">
       <UidAssistancePanel v-if="fbResult.status === 'uid_required'" :hits="fbResult.usernameHits" @check-uid="onPanelUid" />
+      <div v-if="fbResult.status === 'uid_required' && fbResult.trustedHits.length" class="trusted-hits">
+        <h3 class="sub-title on-bg"><Icon name="shield" :size="18" /> {{ t('trusted2.uidHitTitle') }}</h3>
+        <p class="muted small on-bg">{{ t('trusted2.uidHitNote') }}</p>
+        <TrustedEntry v-for="e in fbResult.trustedHits" :key="e.id" :entry="e" />
+      </div>
       <div v-else-if="fbResult.status === 'exact_match' || fbResult.status === 'no_exact_match'" class="pop-in">
         <h3 class="sub-title on-bg">{{ t('check2.exactTitle') }}</h3>
         <div class="cards-grid">
@@ -92,21 +96,12 @@ function onPanelUid(uid: string) { if (data.value) fbResult.value = performUidLo
     </div>
     <p class="stats-strip on-bg">
       <span><strong>{{ data.stats.totalProfiles }}</strong> {{ t('home.published') }}</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span><strong>{{ data.stats.totalLegit }}</strong> {{ t('home.trustedCount') }}</span>
     </p>
     <p class="note muted">{{ t('home.disclaimer') }}</p>
   </section>
-  <section v-if="data" class="section trusted">
-    <h2>{{ t('nav.trusted') }}</h2>
-    <div class="tlist-home">
-      <TrustedEntry v-for="l in data.legit.slice(0, 8)" :key="l.id" :entry="toTrustedEntry(l)" compact />
-    </div>
-    <p style="margin-top:.7rem"><RouterLink class="btn" to="/trusted">{{ t('home.viewAll') }}</RouterLink></p>
-    <p class="muted small">{{ t('trusted2.noGuarantee') }}</p>
-  </section>
 </template>
 <style scoped>
+.trusted-hits{margin-top:.9rem;display:grid;gap:.5rem}
 .home-head{margin:var(--sp-2) 0 var(--sp-5)}
 .display{font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:-.02em;margin:0 0 var(--sp-3);font-weight:700}
 .intro{font-size:1.02rem;margin:0}
@@ -173,7 +168,6 @@ html[data-theme="light"] .search-go:hover .search-go-disc{background:rgba(101,12
 .note{font-size:var(--fs-caption);line-height:var(--lh-caption);margin-top:var(--sp-4);max-width:75ch}
 
 .sub-title{display:flex;align-items:center;gap:.4rem;font-size:.98rem;margin:.2rem 0 .5rem}
-.trusted-hits{margin-top:.9rem;display:grid;gap:.5rem}
 .tlist-home{display:grid;gap:.55rem}
 .plain{list-style:none;padding:0;margin:0 0 var(--sp-3);display:grid}
 .plain li{padding:.55rem 0;border-bottom:1px solid var(--glass-border);display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}

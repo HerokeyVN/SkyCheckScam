@@ -4,7 +4,7 @@ import type { LegitProfile, PublicProfile } from '../src/domain/types'
 const profiles: PublicProfile[] = [
   { id: 'SCS1', category: 'scam', status: 'legacy_published', fbName: 'Ya Adi', realName: '', mail: '', fbUID: ['neyuu.t2310', '61557639897212'], linkWarn: [], reportCount: 1, phone: [], bank: [] } as unknown as PublicProfile,
 ]
-const legit: LegitProfile[] = [{ id: 'LG1', fbName: 'Tu Yen', fbUID: ['100011008661801'], bank: [], service: ['Midman'] }]
+const legit: LegitProfile[] = [{ id: 'LG1', fbName: 'Tu Yen', fbUID: ['100011008661801', 'neyu.t2310'], bank: [], service: ['Midman'] }]
 const data = { profiles, legit }
 describe('shared facebook lookup workflow', () => {
   it('acceptance URL: username with fragment requires a UID', () => {
@@ -22,6 +22,12 @@ describe('shared facebook lookup workflow', () => {
   it('direct numeric UID performs an exact lookup; unknown UID is a no-match, not an error', () => {
     expect(performUidLookup(data, '61557639897212').status).toBe('exact_match')
     expect(performUidLookup(data, '100099999999999').status).toBe('no_exact_match')
+  })
+  it('exact username lookup surfaces trusted hits but stays uid_required', () => {
+    const r = performFbLookup(data, 'neyu.t2310')
+    expect(r.status).toBe('uid_required')
+    expect(r.trustedHits).toHaveLength(1)
+    expect(performFbLookup(data, 'neyu').trustedHits).toHaveLength(0)
   })
   it('exact UID lookup also surfaces trusted-directory hits', () => {
     expect(performUidLookup(data, '100011008661801').trustedHits).toHaveLength(1)

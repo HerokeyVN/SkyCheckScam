@@ -56,3 +56,12 @@ export function findTrustedByUid(list: LegitProfile[], uid: string): TrustedEntr
   if (!NUMERIC.test(uid)) return []
   return list.filter(l => (l.fbUID || []).some(v => String(v).trim() === uid)).map(toTrustedEntry)
 }
+
+// Exact username match only (case-insensitive). A stored username is an
+// identifier the directory itself recorded, so an exact hit may surface
+// the entry; partial or name searches never surface trusted entries.
+export function findTrustedByUsername(list: LegitProfile[], username: string): TrustedEntry[] {
+  const needle = (username || '').trim().toLowerCase()
+  if (!needle) return []
+  return list.map(toTrustedEntry).filter(e => e.usernames.some(u => u.toLowerCase() === needle))
+}

@@ -51,19 +51,6 @@
    ]
   },
   {
-   "id": "LG4",
-   "fbName": "Huỳnh Phước",
-   "fbUID": [
-    "100017643735829",
-    "phuocnobu",
-    "huynh.phuoc.124330"
-   ],
-   "bank": [],
-   "service": [
-    "Seller"
-   ]
-  },
-  {
    "id": "LG5",
    "fbName": "Minh Anh",
    "fbUID": [
@@ -89,20 +76,6 @@
      "name": "LE THI TRA MI"
     }
    ],
-   "service": [
-    "Seller"
-   ]
-  },
-  {
-   "id": "LG7",
-   "fbName": "Duật Gems / Trần Duật",
-   "fbUID": [
-    "100023158430758",
-    "duattran966",
-    "100064102112535",
-    "duatgems"
-   ],
-   "bank": [],
    "service": [
     "Seller"
    ]
@@ -478,19 +451,6 @@
    ],
    "service": [
     "Midman"
-   ]
-  },
-  {
-   "id": "LG31",
-   "fbName": "Ka Rodrigues",
-   "fbUID": [
-    "100044280335934",
-    "Ka.rodrigueszz"
-   ],
-   "bank": [],
-   "service": [
-    "Seller",
-    "Seller Account"
    ]
   },
   {

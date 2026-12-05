@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { toTrustedEntry, findTrustedByUid, validStoredProfileUrl } from '../src/domain/trusted'
+import { toTrustedEntry, findTrustedByUid, findTrustedByUsername, validStoredProfileUrl } from '../src/domain/trusted'
 import type { LegitProfile } from '../src/domain/types'
 const base: LegitProfile = { id: 'LG1', fbName: 'Tú Yên', fbUID: ['100011008661801', 'neyu.t2310'], bank: [], service: ['Midman', 'Seller'] }
 describe('trusted directory model', () => {
@@ -21,6 +21,13 @@ describe('trusted directory model', () => {
     expect(validStoredProfileUrl('https://evil.example.com/profile.php?id=100011008661801')).toBeNull()
     expect(validStoredProfileUrl('https://www.facebook.com/groups/123/')).toBeNull()
     expect(validStoredProfileUrl('https://www.facebook.com/neyu.t2310')).toContain('facebook.com')
+  })
+  it('exact username matching is case-insensitive but never partial', () => {
+    expect(findTrustedByUsername([base], 'neyu.t2310')).toHaveLength(1)
+    expect(findTrustedByUsername([base], 'NEYU.T2310')).toHaveLength(1)
+    expect(findTrustedByUsername([base], 'neyu')).toHaveLength(0)
+    expect(findTrustedByUsername([base], 'Tú Yên')).toHaveLength(0)
+    expect(findTrustedByUsername([base], '100011008661801')).toHaveLength(0)
   })
   it('exact UID matching only matches the identical numeric UID', () => {
     expect(findTrustedByUid([base], '100011008661801')).toHaveLength(1)

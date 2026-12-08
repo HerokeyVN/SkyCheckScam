@@ -2231,6 +2231,28 @@
    "reportCount": 1,
    "eventDate": null,
    "method": null
+  },
+  {
+   "id": "SCS485",
+   "fbName": "An Thái",
+   "realName": null,
+   "fbUID": [
+    "an.thai.260191"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1DrES5zoVR/",
+   "categories": [
+    "account_compromise"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS485"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-10-28",
+   "method": null
   }
  ]
 }

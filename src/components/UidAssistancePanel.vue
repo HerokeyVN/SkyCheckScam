@@ -25,7 +25,7 @@ function submit() { if (uidInput.value.trim()) emit('checkUid', uidInput.value.t
       <li>{{ t('check2.step2') }}</li>
       <li>{{ t('check2.step3') }}</li>
     </ol>
-    <p><a class="btn" href="https://id.traodoisub.com/" target="_blank" rel="noopener noreferrer"><Icon name="external" :size="16" /> {{ t('check2.openTool') }}</a></p>
+    <p><a class="btn" href="https://lookup-id.com/" target="_blank" rel="noopener noreferrer"><Icon name="external" :size="16" /> {{ t('check2.openTool') }}</a></p>
     <p class="muted small">{{ t('check2.thirdParty') }}</p>
     <form class="row" @submit.prevent="submit">
       <input class="input" v-model="uidInput" inputmode="numeric" :placeholder="t('check2.uidPlaceholder')" :aria-label="t('check2.uidSearch')" />

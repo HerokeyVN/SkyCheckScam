@@ -2253,6 +2253,46 @@
    "reportCount": 1,
    "eventDate": "2026-10-28",
    "method": null
+  },
+  {
+   "id": "SCS486",
+   "fbName": "nghiaphamminh123",
+   "realName": null,
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": "nghiaphamminh123@gmail.com",
+   "linkWarn": "https://www.facebook.com/groups/muabanaccsky/permalink/1447471014003888/",
+   "categories": [
+    "unauthorized_linking"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS486"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS487",
+   "fbName": "Người chơi_3",
+   "realName": "Twitch: lemanh86",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1CWncH2eLR/",
+   "categories": [
+    "unauthorized_linking"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS487"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
   }
  ]
 }

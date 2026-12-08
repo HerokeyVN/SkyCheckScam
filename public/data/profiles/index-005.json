@@ -2178,6 +2178,113 @@
   },
   {
    "id": "SCS483",
+   "fbName": "Nhóc Nhí Nhảnh",
+   "realName": null,
+   "fbUID": [
+    "100076517406426"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "0333221932",
+     "name": "PHAN THI HONG YEN"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS483"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS484",
+   "fbName": "Sky Light Shop",
+   "realName": null,
+   "fbUID": [
+    "100083740830"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "VP Bank",
+     "bankNumber": "0896941299",
+     "name": "BUI THANH TU"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/19Lnfujiy6/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS484"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS485",
+   "fbName": "Duwng Ngọc - Shop Game Wibu",
+   "realName": null,
+   "fbUID": [
+    "61584272942058"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "VIB",
+     "bankNumber": "091192800",
+     "name": "NGUYEN THI NGOC DUNG"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS485"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS486",
+   "fbName": "Nhatquang Nguyen",
+   "realName": null,
+   "fbUID": [
+    "61589544419902",
+    "61588982205627"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS486"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS487",
    "fbName": "Kẹo Đường",
    "realName": null,
    "fbUID": [
@@ -2198,14 +2305,14 @@
    ],
    "status": "evidence_reviewed",
    "reportIds": [
-    "SCS483"
+    "SCS487"
    ],
    "reportCount": 1,
    "eventDate": null,
    "method": null
   },
   {
-   "id": "SCS484",
+   "id": "SCS488",
    "fbName": "Ch Haf",
    "realName": null,
    "fbUID": [
@@ -2226,14 +2333,14 @@
    ],
    "status": "evidence_reviewed",
    "reportIds": [
-    "SCS484"
+    "SCS488"
    ],
    "reportCount": 1,
    "eventDate": null,
    "method": null
   },
   {
-   "id": "SCS485",
+   "id": "SCS489",
    "fbName": "An Thái",
    "realName": null,
    "fbUID": [
@@ -2248,36 +2355,44 @@
    ],
    "status": "evidence_reviewed",
    "reportIds": [
-    "SCS485"
+    "SCS489"
    ],
    "reportCount": 1,
    "eventDate": "2026-10-28",
    "method": null
   },
   {
-   "id": "SCS486",
+   "id": "SCS490",
    "fbName": "nghiaphamminh123",
    "realName": null,
    "fbUID": [],
    "phone": null,
    "bank": [],
-   "mailMasked": "nghiaphamminh123@gmail.com",
+   "mailMasked": null,
    "linkWarn": "https://www.facebook.com/groups/muabanaccsky/permalink/1447471014003888/",
    "categories": [
     "unauthorized_linking"
    ],
    "status": "evidence_reviewed",
    "reportIds": [
-    "SCS486"
+    "SCS490"
    ],
    "reportCount": 1,
    "eventDate": null,
-   "method": null
+   "method": null,
+   "links": [
+    {
+     "provider": "google",
+     "identifier": "nghiaphamminh123@gmail.com",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    }
+   ]
   },
   {
-   "id": "SCS487",
+   "id": "SCS491",
    "fbName": "Người chơi_3",
-   "realName": "Twitch: lemanh86",
+   "realName": null,
    "fbUID": [],
    "phone": null,
    "bank": [],
@@ -2288,11 +2403,25 @@
    ],
    "status": "evidence_reviewed",
    "reportIds": [
-    "SCS487"
+    "SCS491"
    ],
    "reportCount": 1,
    "eventDate": null,
-   "method": null
+   "method": null,
+   "links": [
+    {
+     "provider": "game_center",
+     "identifier": "Người chơi_3",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "twitch",
+     "identifier": "lemanh86",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    }
+   ]
   }
  ]
 }

@@ -9,6 +9,7 @@ function fieldsOf(p: PublicProfile): { field: string; value: string; identifier:
   if (p.realName) out.push({ field: 'realName', value: p.realName, identifier: false })
   if (p.phone) out.push({ field: 'phone', value: p.phone, identifier: true })
   for (const u of p.fbUID) out.push({ field: 'fbUID', value: u, identifier: true })
+  for (const l of p.links ?? []) if (l.identifier) out.push({ field: 'link', value: l.identifier, identifier: true })
   for (const b of p.bank) {
     out.push({ field: 'bankNumber', value: b.bankNumber, identifier: true })
     out.push({ field: 'bankName', value: b.name, identifier: false })

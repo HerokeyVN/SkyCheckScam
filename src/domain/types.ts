@@ -1,6 +1,7 @@
 export type Category = 'scam' | 'unauthorized_linking' | 'account_compromise'
 export type ReviewStatus = 'legacy_published' | 'pending' | 'under_review' | 'evidence_reviewed' | 'disputed' | 'retracted' | 'archived'
 export interface BankInfo { bankName: string; bankNumber: string; name: string }
+export interface LinkIdentifier { provider: string; identifier: string | null; controlledBy: 'owner' | 'other' | 'shared' | 'unknown'; authorization: 'authorized' | 'unauthorized' | 'unknown' | 'not_applicable' }
 export interface PublicProfile {
   id: string
   fbName: string
@@ -16,6 +17,7 @@ export interface PublicProfile {
   reportCount: number
   eventDate: string | null
   method: { vi_VN: string; en_US: string } | null
+  links?: LinkIdentifier[]
 }
 export interface LegitProfile {
   id: string; fbName: string; fbUID: string[]; bank: BankInfo[]; service: string[]

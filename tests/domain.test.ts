@@ -52,3 +52,16 @@ describe('facebook lookup classification', () => {
   it('malformed input is invalid', () => { expect(classifyFbInput('not a url !!').type).toBe('invalid'); expect(classifyFbInput('').type).toBe('invalid') })
   it('derives a manual-confirmation profile URL from a uid', () => { expect(profileUrlForUid('100012345678901')).toBe('https://www.facebook.com/profile.php?id=100012345678901') })
 })
+
+describe('search by account-link identifiers', () => {
+  const profiles = [
+    P({ id: 'SCS490', fbName: 'nghiaphamminh123', fbUID: [], categories: ['unauthorized_linking'], status: 'evidence_reviewed', links: [{ provider: 'google', identifier: 'nghiaphamminh123@gmail.com', controlledBy: 'other', authorization: 'unauthorized' }] }),
+    P({ id: 'SCS491', fbName: 'Người chơi_3', fbUID: [], categories: ['unauthorized_linking'], status: 'evidence_reviewed', links: [{ provider: 'twitch', identifier: 'lemanh86', controlledBy: 'other', authorization: 'unauthorized' }] })
+  ]
+  it('finds a profile by its full Google link identifier', () => {
+    expect(searchProfiles(profiles, 'nghiaphamminh123@gmail.com').map(h => h.profile.id)).toContain('SCS490')
+  })
+  it('finds a profile by its Twitch link identifier', () => {
+    expect(searchProfiles(profiles, 'lemanh86').map(h => h.profile.id)).toContain('SCS491')
+  })
+})

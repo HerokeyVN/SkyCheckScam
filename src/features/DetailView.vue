@@ -6,7 +6,11 @@ import { loadDataset } from '../infrastructure/repository'
 import { safeExternalUrl } from '../domain/url'
 import { toDisplayProfile } from '../domain/presentation'
 import type { PublicProfile } from '../domain/types'
+import { SKY_PROVIDERS } from '../domain/linking'
 import Icon from '../components/Icon.vue'
+const providerName = (id: string) => SKY_PROVIDERS.find(p => p.id === id)?.name ?? id
+const ctrlKey = (v: string) => 'detail.ctrl' + (v === 'owner' ? 'Owner' : v === 'other' ? 'Other' : v === 'shared' ? 'Shared' : 'Unknown')
+const authKey = (v: string) => 'detail.auth' + (v === 'authorized' ? 'Yes' : v === 'unauthorized' ? 'No' : v === 'not_applicable' ? 'Na' : 'Unknown')
 const { t } = useI18n(); const route = useRoute()
 const profile = ref<PublicProfile | null>(null); const loaded = ref(false); const error = ref(false)
 const display = () => profile.value ? toDisplayProfile(profile.value) : null
@@ -27,6 +31,15 @@ const catIcon = (c: string) => c === 'unauthorized_linking' ? 'link' : c === 'ac
       <span class="badge status">{{ t('status.' + profile.status) }}</span>
     </p>
     <p class="muted allegation">{{ t('detail.allegation') }}</p>
+    <section v-if="profile.links?.length" class="links-box">
+      <h2 class="links-title"><Icon name="link" :size="16" /> {{ t('detail.linksTitle') }}</h2>
+      <ul class="plain links-list">
+        <li v-for="(l, i) in profile.links" :key="i" class="link-row">
+          <p class="link-head"><strong>{{ providerName(l.provider) }}</strong><span class="link-id">{{ l.identifier || t('detail.unknown') }}</span></p>
+          <p class="link-meta muted">{{ t('detail.linkController') }}: {{ t(ctrlKey(l.controlledBy)) }} · {{ t('detail.linkAuth') }}: {{ t(authKey(l.authorization)) }}</p>
+        </li>
+      </ul>
+    </section>
     <dl class="fields">
       <div v-if="display()?.nameRejected" class="field">
         <dt><Icon name="user" :size="14" /> {{ t('detail.originalName') }}</dt>
@@ -73,6 +86,14 @@ const catIcon = (c: string) => c === 'unauthorized_linking' ? 'link' : c === 'ac
 .id-chip{flex:0 0 auto;font-variant-numeric:tabular-nums}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin:var(--sp-3) 0}
 .allegation{margin:0 0 var(--sp-4)}
+.links-box{border-top:1px solid var(--glass-border);padding:var(--sp-3) 0 var(--sp-1)}
+.links-title{font-size:var(--fs-body);margin:0 0 var(--sp-2);display:flex;gap:6px;align-items:center}
+.links-list{display:flex;flex-direction:column}
+.link-row{padding:8px 0;border-top:1px dashed var(--glass-border)}
+.link-row:first-child{border-top:0;padding-top:2px}
+.link-head{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;align-items:baseline}
+.link-id{overflow-wrap:anywhere}
+.link-meta{margin:2px 0 0;font-size:var(--fs-small)}
 .fields{display:flex;flex-direction:column;margin:0}
 .field{display:grid;gap:2px;padding:var(--sp-3) 0;border-top:1px solid var(--glass-border)}
 .field dt{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-caption);color:var(--muted);font-weight:600}

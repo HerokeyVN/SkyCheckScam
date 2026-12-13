@@ -1962,7 +1962,8 @@
    "fbUID": [
     "100063389212400",
     "100072438080190",
-    "100068356295195"
+    "100068356295195",
+    "61595558156152"
    ],
    "phone": null,
    "bank": [
@@ -1981,7 +1982,7 @@
    "reportIds": [
     "SCS475"
    ],
-   "reportCount": 1,
+   "reportCount": 2,
    "eventDate": null,
    "method": null
   },
@@ -2423,6 +2424,256 @@
      "authorization": "unauthorized"
     }
    ]
+  },
+  {
+   "id": "SCS492",
+   "fbName": "Hồng Đan",
+   "realName": null,
+   "fbUID": [
+    "61597373312917"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": null,
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS492"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS493",
+   "fbName": "trananhtu9187",
+   "realName": null,
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1MFVrCoG8S/",
+   "categories": [
+    "unauthorized_linking"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS493"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-11-10",
+   "method": null,
+   "links": [
+    {
+     "provider": "facebook",
+     "identifier": "Cánh cụt biết bay",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "playstation",
+     "identifier": "trananhtu9187@gmail.com",
+     "controlledBy": "unknown",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "steam",
+     "identifier": "trananhtu9187",
+     "controlledBy": "unknown",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "huawei",
+     "identifier": "hi_39708563",
+     "controlledBy": "unknown",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "twitch",
+     "identifier": "trananhtu9187",
+     "controlledBy": "unknown",
+     "authorization": "unauthorized"
+    }
+   ]
+  },
+  {
+   "id": "SCS494",
+   "fbName": "DANG THI TUYET",
+   "realName": null,
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "MoMo",
+     "bankNumber": "MS00T09177099409261",
+     "name": "DANG THI TUYET"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1529au3cAz8/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS494"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-10-08",
+   "method": null
+  },
+  {
+   "id": "SCS495",
+   "fbName": "Kim Ánh",
+   "realName": "NGUYEN VO DAC THE",
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/18miQbw9Ac/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS495"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS496",
+   "fbName": "Nguoi Tinh Mua Dong",
+   "realName": "DUONG VU DINH HUNG",
+   "fbUID": [
+    "61597067880974"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "-",
+     "bankNumber": "3346947311",
+     "name": "DUONG VU DINH HUNG"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1LG1VGxmuL/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS496"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS497",
+   "fbName": "Mỳ Xào Trứng",
+   "realName": "NGUYEN ANH TUAN",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "-",
+     "bankNumber": "1045280861",
+     "name": "NGUYEN ANH TUAN"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1CVb6w64LU/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS497"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-10-20",
+   "method": null
+  },
+  {
+   "id": "SCS498",
+   "fbName": "Trường Sơn",
+   "realName": "TRANH THANH DE",
+   "fbUID": [
+    "61596920797396"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/191k8jYGAS/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS498"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS499",
+   "fbName": "Trieu Thi Hoa Phuong",
+   "realName": null,
+   "fbUID": [
+    "61594414664002"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "-",
+     "bankNumber": "28451011",
+     "name": "Trieu Thi Hoa Phuong"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/groups/510031354073585/permalink/1709357134140995/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS499"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  },
+  {
+   "id": "SCS500",
+   "fbName": "Mặc Uy",
+   "realName": "BUI TU TAI",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "-",
+     "bankNumber": "107878111624",
+     "name": "BUI TU TAI"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/share/p/1KzsHe4Vs8/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS500"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
   }
  ]
 }

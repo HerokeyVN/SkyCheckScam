@@ -27,6 +27,30 @@
    "reportCount": 1,
    "eventDate": null,
    "method": null
+  },
+  {
+   "id": "SCS502",
+   "fbName": "Emily Hu / Yepun Zhen / Yeo Iyo",
+   "realName": null,
+   "fbUID": [
+    "61595940711435",
+    "61595960064105",
+    "61595564648306"
+   ],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://facebook.com/groups/509136403974129/permalink/1706961464191611/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS502"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
   }
  ]
 }

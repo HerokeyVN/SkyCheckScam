@@ -1,0 +1,32 @@
+{
+ "data": [
+  {
+   "id": "SCS501",
+   "fbName": "Kỳ An Phong / Trầnn ThuThww",
+   "realName": "TRAN NGUYEN MINH THU",
+   "fbUID": [
+    "100071236963051"
+   ],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "Techcombank",
+     "bankNumber": "19075983591011",
+     "name": "TRAN NGUYEN MINH THU"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://facebook.com/groups/880927309569928/permalink/1908245230171459/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS501"
+   ],
+   "reportCount": 1,
+   "eventDate": null,
+   "method": null
+  }
+ ]
+}

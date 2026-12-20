@@ -1,17 +1,18 @@
 {
  "version": "2.0.0",
  "generatedFrom": "legacy data/index.json chunks",
- "profileCount": 500,
+ "profileCount": 501,
  "legitCount": 30,
  "chunks": [
   "index-001.json",
   "index-002.json",
   "index-003.json",
   "index-004.json",
-  "index-005.json"
+  "index-005.json",
+  "index-006.json"
  ],
  "categories": {
-  "scam": 496,
+  "scam": 497,
   "account_compromise": 1,
   "unauthorized_linking": 3
  }

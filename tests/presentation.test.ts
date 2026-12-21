@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanDisplayName, toDisplayProfile } from '../src/domain/presentation'
+import { cleanDisplayName, toDisplayProfile, warnLinks } from '../src/domain/presentation'
 import type { PublicProfile } from '../src/domain/types'
 
 function profile(partial: Partial<PublicProfile>): PublicProfile {
@@ -60,5 +60,20 @@ describe('toDisplayProfile', () => {
   it('flags evidence only for safe external URLs', () => {
     expect(toDisplayProfile(profile({ linkWarn: 'https://www.facebook.com/share/p/x/' })).hasEvidence).toBe(true)
     expect(toDisplayProfile(profile({ linkWarn: 'javascript:alert(1)' })).hasEvidence).toBe(false)
+  })
+  it('lists every safe warning link, primary first, without duplicates', () => {
+    const p = profile({
+      linkWarn: 'https://www.facebook.com/groups/a/permalink/1/',
+      extraWarnLinks: [
+        'https://www.facebook.com/groups/b/permalink/2/',
+        'javascript:alert(1)',
+        'https://www.facebook.com/groups/a/permalink/1/'
+      ]
+    })
+    expect(warnLinks(p)).toEqual([
+      'https://www.facebook.com/groups/a/permalink/1/',
+      'https://www.facebook.com/groups/b/permalink/2/'
+    ])
+    expect(warnLinks(profile({}))).toEqual([])
   })
 })

@@ -18,6 +18,8 @@ export interface PublicProfile {
   eventDate: string | null
   method: { vi_VN: string; en_US: string } | null
   links?: LinkIdentifier[]
+  /** Further warning posts about the same person, after the primary linkWarn. */
+  extraWarnLinks?: string[]
 }
 export interface LegitProfile {
   id: string; fbName: string; fbUID: string[]; bank: BankInfo[]; service: string[]

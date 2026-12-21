@@ -3,8 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { loadDataset } from '../infrastructure/repository'
-import { safeExternalUrl } from '../domain/url'
-import { toDisplayProfile } from '../domain/presentation'
+import { toDisplayProfile, warnLinks } from '../domain/presentation'
 import type { PublicProfile } from '../domain/types'
 import { SKY_PROVIDERS } from '../domain/linking'
 import Icon from '../components/Icon.vue'
@@ -67,7 +66,7 @@ const catIcon = (c: string) => c === 'unauthorized_linking' ? 'link' : c === 'ac
       </div>
       <div class="field">
         <dt><Icon name="link" :size="14" /> {{ t('detail.warn') }}</dt>
-        <dd><a v-if="safeExternalUrl(profile.linkWarn)" class="warn-link" :href="safeExternalUrl(profile.linkWarn)!" target="_blank" rel="noopener noreferrer">{{ profile.linkWarn }} <Icon name="external" :size="14" /></a><span v-else>{{ t('detail.unknown') }}</span></dd>
+        <dd><ul v-if="warnLinks(profile).length" class="plain warn-list"><li v-for="url in warnLinks(profile)" :key="url"><a class="warn-link" :href="url" target="_blank" rel="noopener noreferrer">{{ url }} <Icon name="external" :size="14" /></a></li></ul><span v-else>{{ t('detail.unknown') }}</span></dd>
       </div>
     </dl>
     <p class="appeal-row"><RouterLink class="btn primary" to="/appeal">{{ t('detail.appeal') }}</RouterLink></p>
@@ -94,6 +93,7 @@ const catIcon = (c: string) => c === 'unauthorized_linking' ? 'link' : c === 'ac
 .link-head{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0;align-items:baseline}
 .link-id{overflow-wrap:anywhere}
 .link-meta{margin:2px 0 0;font-size:var(--fs-small)}
+.warn-list{display:flex;flex-direction:column;gap:6px}
 .fields{display:flex;flex-direction:column;margin:0}
 .field{display:grid;gap:2px;padding:var(--sp-3) 0;border-top:1px solid var(--glass-border)}
 .field dt{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-caption);color:var(--muted);font-weight:600}

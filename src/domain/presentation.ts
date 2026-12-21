@@ -46,6 +46,19 @@ export function cleanDisplayName(raw: string | null | undefined): string | null 
   return collapsed
 }
 
+/** Every safe warning-post URL on a record, primary first. */
+export function warnLinks(p: PublicProfile): string[] {
+  const all = [p.linkWarn, ...(p.extraWarnLinks ?? [])]
+  const safe: string[] = []
+
+  for (const url of all) {
+    const ok = safeExternalUrl(url)
+    if (ok && !safe.includes(ok)) safe.push(ok)
+  }
+
+  return safe
+}
+
 export function toDisplayProfile(p: PublicProfile): DisplayProfile {
   const fromFb = cleanDisplayName(p.fbName)
   const fromReal = fromFb ? null : cleanDisplayName(p.realName)
@@ -68,7 +81,7 @@ export function toDisplayProfile(p: PublicProfile): DisplayProfile {
     categories: p.categories,
     status: p.status,
     identifiers,
-    hasEvidence: !!safeExternalUrl(p.linkWarn),
+    hasEvidence: warnLinks(p).length > 0,
     reportCount: p.reportCount
   }
 }

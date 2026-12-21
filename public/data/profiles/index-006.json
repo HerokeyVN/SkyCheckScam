@@ -51,6 +51,32 @@
    "reportCount": 1,
    "eventDate": null,
    "method": null
+  },
+  {
+   "id": "SCS503",
+   "fbName": "Ninh Ninhh / Nemm (@ninhninhh4, @ninhninhh05)",
+   "realName": "HUYNH DUONG TUYET NGAN",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "MoMo",
+     "bankNumber": "********958",
+     "name": "HUYNH DUONG TUYET NGAN"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/groups/muabanaccsky/permalink/1502669865150669/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS503"
+   ],
+   "reportCount": 3,
+   "eventDate": "2026-12-21",
+   "method": null
   }
  ]
 }

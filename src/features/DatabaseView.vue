@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { loadDataset, type Dataset } from '../infrastructure/repository'
-import { queryDatabase } from '../domain/search'
+import { queryDatabase, type DbSort } from '../domain/search'
 import ProfileCard from '../components/ProfileCard.vue'
 import ProfileRow from '../components/ProfileRow.vue'
 import Pagination from '../components/Pagination.vue'
@@ -14,7 +14,12 @@ import { springSoft } from '../animations/tokens'
 const { t } = useI18n(); const route = useRoute(); const router = useRouter()
 const data = ref<Dataset | null>(null); const error = ref(false)
 const category = ref(String(route.query.cat || 'all')); const status = ref(String(route.query.status || 'all'))
-const query = ref(String(route.query.q || '')); const sort = ref<'name'|'reports'|'id'>((route.query.sort as never) || 'id')
+const query = ref(String(route.query.q || ''))
+const SORTS: DbSort[] = ['newest', 'oldest', 'id_desc', 'id_asc', 'name', 'reports']
+// Default is newest first. Older links carry sort=id, which is no longer an
+// option, so anything unrecognised falls back to the default instead of
+// leaving the dropdown blank.
+const sort = ref<DbSort>(SORTS.includes(route.query.sort as DbSort) ? route.query.sort as DbSort : 'newest')
 const page = ref(Number(route.query.page || 1)); const pageSize = 24
 const filtersOpen = ref(false)
 const savedView = localStorage.getItem('scs-db-view')
@@ -60,7 +65,7 @@ function goToPage(n: number) {
 }
 watch(() => route.query.page, v => { const n = Number(v || 1); if (Number.isFinite(n) && n !== page.value) page.value = n })
 watch(() => result.value.pages, p => { if (page.value > p) page.value = Math.max(1, p) })
-function reset() { category.value = 'all'; status.value = 'all'; query.value = ''; sort.value = 'id'; page.value = 1 }
+function reset() { category.value = 'all'; status.value = 'all'; query.value = ''; sort.value = 'newest'; page.value = 1 }
 </script>
 <template>
   <h1 class="page-title">{{ t('db.title') }}</h1>
@@ -94,7 +99,7 @@ function reset() { category.value = 'all'; status.value = 'all'; query.value = '
       <button class="icon-btn" type="button" @click="filtersOpen = false" :aria-label="t('common.close')"><Icon name="x" :size="19" /></button>
     </div>
     <label>{{ t('db.status') }} <select class="input" v-model="status"><option value="all">{{ t('db.all') }}</option><option value="legacy_published">{{ t('status.legacy_published') }}</option><option value="evidence_reviewed">{{ t('status.evidence_reviewed') }}</option><option value="under_review">{{ t('status.under_review') }}</option><option value="disputed">{{ t('status.disputed') }}</option></select></label>
-    <label>{{ t('db.sort') }} <select class="input" v-model="sort"><option value="id">{{ t('db.sortId') }}</option><option value="name">{{ t('db.sortName') }}</option><option value="reports">{{ t('db.sortReports') }}</option></select></label>
+    <label>{{ t('db.sort') }} <select class="input" v-model="sort"><option value="newest">{{ t('db.sortNewest') }}</option><option value="oldest">{{ t('db.sortOldest') }}</option><option value="id_desc">{{ t('db.sortIdDesc') }}</option><option value="id_asc">{{ t('db.sortIdAsc') }}</option><option value="name">{{ t('db.sortName') }}</option><option value="reports">{{ t('db.sortReports') }}</option></select></label>
     <div class="panel-actions">
       <button class="btn" type="button" @click="reset">{{ t('db.reset') }}</button>
       <button class="btn primary" type="button" @click="filtersOpen = false">{{ t('common.close') }}</button>

@@ -46,7 +46,11 @@ export function searchProfiles(profiles: PublicProfile[], query: string, limit =
   return hits.sort((a, b) => b.score - a.score || a.profile.id.localeCompare(b.profile.id, undefined, { numeric: true })).slice(0, limit)
 }
 
-export interface DbQuery { category: string; status: string; query: string; sort: 'name' | 'reports' | 'id'; page: number; pageSize: number }
+export type DbSort = 'newest' | 'oldest' | 'id_desc' | 'id_asc' | 'name' | 'reports'
+// SCS codes are issued in the order cases are added, so the numeric code is
+// also the recency order: newest first and code high to low sort the same way.
+function codeOf(p: PublicProfile): number { const n = Number(p.id.replace(/\D/g, '')); return Number.isFinite(n) ? n : 0 }
+export interface DbQuery { category: string; status: string; query: string; sort: DbSort; page: number; pageSize: number }
 export function queryDatabase(profiles: PublicProfile[], q: DbQuery): { items: PublicProfile[]; total: number; pages: number } {
   let list = profiles.slice()
   if (q.category !== 'all') list = list.filter(p => p.categories.includes(q.category as never))
@@ -56,8 +60,9 @@ export function queryDatabase(profiles: PublicProfile[], q: DbQuery): { items: P
     list = list.filter(p => matched.has(p.id))
   }
   if (q.sort === 'name') list.sort((a, b) => normalizeText(a.fbName).localeCompare(normalizeText(b.fbName)))
-  else if (q.sort === 'reports') list.sort((a, b) => b.reportCount - a.reportCount)
-  else list.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
+  else if (q.sort === 'reports') list.sort((a, b) => b.reportCount - a.reportCount || codeOf(b) - codeOf(a))
+  else if (q.sort === 'oldest' || q.sort === 'id_asc') list.sort((a, b) => codeOf(a) - codeOf(b))
+  else list.sort((a, b) => codeOf(b) - codeOf(a))
   const total = list.length
   const pages = Math.max(1, Math.ceil(total / q.pageSize))
   const page = Math.min(Math.max(1, q.page), pages)

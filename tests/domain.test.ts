@@ -31,9 +31,11 @@ describe('search ranking', () => {
 })
 describe('database query', () => {
   const list = [P({}), P({ id: 'SCS2', fbName: 'B', categories: ['unauthorized_linking'] as never })]
-  it('category filter separates categories', () => { expect(queryDatabase(list, { category: 'unauthorized_linking', status: 'all', query: '', sort: 'id', page: 1, pageSize: 10 }).total).toBe(1); expect(queryDatabase(list, { category: 'account_compromise', status: 'all', query: '', sort: 'id', page: 1, pageSize: 10 }).total).toBe(0) })
-  it('pagination', () => { const r = queryDatabase(list, { category: 'all', status: 'all', query: '', sort: 'id', page: 2, pageSize: 1 }); expect(r.items.length).toBe(1); expect(r.pages).toBe(2) })
-  it('status filter', () => { expect(queryDatabase(list, { category: 'all', status: 'evidence_reviewed', query: '', sort: 'id', page: 1, pageSize: 10 }).total).toBe(0) })
+  it('category filter separates categories', () => { expect(queryDatabase(list, { category: 'unauthorized_linking', status: 'all', query: '', sort: 'newest', page: 1, pageSize: 10 }).total).toBe(1); expect(queryDatabase(list, { category: 'account_compromise', status: 'all', query: '', sort: 'newest', page: 1, pageSize: 10 }).total).toBe(0) })
+  it('pagination', () => { const r = queryDatabase(list, { category: 'all', status: 'all', query: '', sort: 'newest', page: 2, pageSize: 1 }); expect(r.items.length).toBe(1); expect(r.pages).toBe(2) })
+  it('status filter', () => { expect(queryDatabase(list, { category: 'all', status: 'evidence_reviewed', query: '', sort: 'newest', page: 1, pageSize: 10 }).total).toBe(0) })
+  it('newest first is the code-descending order', () => { const many = [P({ id: 'SCS2' }), P({ id: 'SCS502' }), P({ id: 'SCS10' })]; const ids = (sort: never) => queryDatabase(many, { category: 'all', status: 'all', query: '', sort, page: 1, pageSize: 10 }).items.map(p => p.id); expect(ids('newest' as never)).toEqual(['SCS502', 'SCS10', 'SCS2']); expect(ids('id_desc' as never)).toEqual(['SCS502', 'SCS10', 'SCS2']) })
+  it('oldest first is the code-ascending order', () => { const many = [P({ id: 'SCS2' }), P({ id: 'SCS502' }), P({ id: 'SCS10' })]; const ids = (sort: never) => queryDatabase(many, { category: 'all', status: 'all', query: '', sort, page: 1, pageSize: 10 }).items.map(p => p.id); expect(ids('oldest' as never)).toEqual(['SCS2', 'SCS10', 'SCS502']); expect(ids('id_asc' as never)).toEqual(['SCS2', 'SCS10', 'SCS502']) })
 })
 describe('rules and url safety', () => {
   it('flags otp request without a probability', () => { const h = checkRules('gui ma OTP cho minh voi'); expect(h.some(x => x.rule === 'otp_request')).toBe(true) })

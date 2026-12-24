@@ -81,6 +81,64 @@
     "https://www.facebook.com/groups/880927309569928/permalink/1914306796231969/",
     "https://www.facebook.com/groups/880927309569928/permalink/1916174602711855/"
    ]
+  },
+  {
+   "id": "SCS504",
+   "fbName": "Yuze / xyuzui",
+   "realName": null,
+   "fbUID": [],
+   "phone": null,
+   "bank": [],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/groups/509136403974129/permalink/1767336888154068/",
+   "categories": [
+    "account_compromise"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS504"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-12-20",
+   "method": null,
+   "links": [
+    {
+     "provider": "google",
+     "identifier": "jbluepinky@gmail.com",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "facebook",
+     "identifier": "Yuze",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "twitch",
+     "identifier": "xyuzuii",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "playstation",
+     "identifier": "xyuzui",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "Play Games",
+     "identifier": "xyuzui",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    },
+    {
+     "provider": "huawei",
+     "identifier": "YUZE",
+     "controlledBy": "other",
+     "authorization": "unauthorized"
+    }
+   ]
   }
  ]
 }

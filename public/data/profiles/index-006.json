@@ -139,6 +139,32 @@
      "authorization": "unauthorized"
     }
    ]
+  },
+  {
+   "id": "SCS505",
+   "fbName": "Từ Ninhh",
+   "realName": "NGUYEN HOANG DIEU",
+   "fbUID": [],
+   "phone": null,
+   "bank": [
+    {
+     "bankName": "MB Bank",
+     "bankNumber": "3800000008368",
+     "name": "NGUYEN HOANG DIEU"
+    }
+   ],
+   "mailMasked": null,
+   "linkWarn": "https://www.facebook.com/groups/muabanaccsky/permalink/1505243658226623/",
+   "categories": [
+    "scam"
+   ],
+   "status": "evidence_reviewed",
+   "reportIds": [
+    "SCS505"
+   ],
+   "reportCount": 1,
+   "eventDate": "2026-12-22",
+   "method": null
   }
  ]
 }

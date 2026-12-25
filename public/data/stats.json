@@ -1,12 +1,12 @@
 {
- "totalProfiles": 504,
+ "totalProfiles": 505,
  "totalLegit": 30,
  "withFbUID": 284,
  "withPhone": 191,
- "withBank": 104,
- "withLinkWarn": 121,
+ "withBank": 105,
+ "withLinkWarn": 122,
  "categories": {
-  "scam": 499,
+  "scam": 500,
   "account_compromise": 2,
   "unauthorized_linking": 3
  }
